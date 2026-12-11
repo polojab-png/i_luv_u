@@ -125,7 +125,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <section class="wrap narrow">
     <p id="status" class="status" aria-live="polite"></p>
     <div id="doors" class="box"></div>
-    <p id="storeNote" class="note"></p>
     <div class="row tools-row"><button id="posterDl" class="btn gold" type="button"></button></div>
   </section>
 
@@ -741,7 +740,7 @@ function hideIntro(){const el=$('#intro');if(!introOpen)return;introOpen=false;e
 
 /* ---------- her calendar ---------- */
 function renderCalText(){document.documentElement.lang=LANG;document.title=t('title');$('#tTitle').textContent=t('title');$('#tSub').textContent=t('sub',{from:CFG.from});
-  $('#langBtn').textContent=t('other');$('#storeNote').textContent=t('storeNote')+(backupOn()?' '+t('backupNote',{from:CFG.from}):'');
+  $('#langBtn').textContent=t('other');
   $('#posterDl').textContent=t('posterDl');$('#pvBanner').hidden=!PREVIEW;
   $('#iLine').textContent=t('introLine');$('#iName').textContent=CFG.to?t('introFor',{to:CFG.to}):t('introYou');$('#iHint').textContent=t('swipe')}
 const ST={opened:new Set(),un:-1,gw:-1};
