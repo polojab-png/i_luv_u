@@ -126,7 +126,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
     <p id="status" class="status" aria-live="polite"></p>
     <div id="doors" class="box"></div>
     <p id="storeNote" class="note"></p>
-    <div class="row tools-row"><button id="posterDl" class="btn gold" type="button"></button><button id="posterPrint" class="btn ghost" type="button"></button></div>
+    <div class="row tools-row"><button id="posterDl" class="btn gold" type="button"></button></div>
   </section>
 
 </main>
@@ -236,6 +236,7 @@ textarea{width:100%;resize:vertical;min-height:62px;line-height:1.4}
 #toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,16px);background:var(--cream);color:var(--dark);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;max-width:min(92vw,440px);text-align:center;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #printArea{display:none}
+.btn.gold:disabled{background:rgba(248,239,224,.16);color:var(--ink2);opacity:1}
 .tools-row{margin-top:18px;padding-bottom:70px}
 @media print{@page{size:A4;margin:0}body{background:#fff}body>*{display:none!important}#printArea{display:block!important}#printArea img{display:block;max-width:100%;max-height:100vh;width:auto;height:auto;margin:0 auto}}
 </style>
@@ -283,7 +284,7 @@ let LANG=LS.get('lang')||((navigator.language||'').toLowerCase().startsWith('vi'
 /* ---------- texts (edit freely) ---------- */
 const T={
 en:{title:'12 days of photobooth and more',sub:'Behind each drawer there’s a photo I took for you. Open today’s, then take one for me: our two photos will sit side by side.',other:'Tiếng Việt',
-introLine:'Advent calendar',introFor:'for {to}',introYou:'for you',swipe:'Swipe up to open',
+introLine:'Blind boxes',introFor:'for {to}',introYou:'for you',swipe:'Swipe up to open',
 startsIn:'Your first drawer opens in {t}',nextIn:'Your next drawer opens in {t}',todayOpen:'Today’s drawer is waiting for you',allOpen:'All 12 drawers are open. Merry Christmas, my love!',
 day:'Day {n}',locked:'Not yet! This one opens on {d}.',noPhoto:'I haven’t put this photo in yet. ',msgFrom:'{from}',you:'You',yourTurn:'Your turn',fmt:'Today’s format: {f}',
 shoot:'Take the photo',retake:'Retake',keep:'Keep this one',flip:'Switch camera',pick:'Choose a photo',useCam:'Use the camera',filters:'Filter',frames:'Frame',stickers:'Stickers',
@@ -292,11 +293,11 @@ camNo:'Your camera isn’t available here. Choose a photo, or take one with your
 send:'Send it to me',dl:'Download',saved:'Saved! I can’t wait to see it',sentOk:'Shared',dlOk:'Downloaded',
 storeNote:'Your photos stay in this browser, so open the calendar on the same phone each day.',
 posterT:'Our poster',posterS:'Every drawer adds two photos, yours and {from}’s, side by side in the same box. It will be complete on December 24.',posterDl:'Download our calendar',print:'Print',
-posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
+posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',dlIn:'Download our calendar · available in {t}',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
 scratchHint:'I hid a surprise for you! Scratch the gold with your finger',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
 giftWaiting:'I left you a surprise in drawer {n}',backupNote:'A copy of each photo you keep comes to me too.'},
 vi:{title:'12 ngày photobooth và nhiều hơn nữa',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
-introLine:'Lịch đếm ngược Giáng sinh',introFor:'cho {to}',introYou:'cho em',swipe:'Vuốt lên để mở',
+introLine:'Hộp mù',introFor:'cho {to}',introYou:'cho em',swipe:'Vuốt lên để mở',
 startsIn:'Ngăn kéo đầu tiên của em sẽ mở sau {t}',nextIn:'Ngăn kéo tiếp theo mở sau {t} nha',todayOpen:'Ngăn kéo hôm nay đang chờ em đó',allOpen:'Cả 12 ngăn kéo đã mở rồi. Giáng sinh vui vẻ nha em yêu!',
 day:'Ngày {n}',locked:'Chưa tới đâu! Kiên nhẫn chút nha, ngăn này mở vào ngày {d}.',noPhoto:'Anh chưa kịp để ảnh vào ngăn này. Em quay lại sau chút nhé!',msgFrom:'{from}',you:'Em',yourTurn:'Đến lượt em',fmt:'Khổ ảnh hôm nay: {f}',
 shoot:'Chụp ảnh',retake:'Chụp lại',keep:'Giữ ảnh này',flip:'Đổi camera',pick:'Chọn ảnh',useCam:'Dùng camera',filters:'Bộ lọc',frames:'Khung',stickers:'Nhãn dán',
@@ -305,7 +306,7 @@ camNo:'Camera chưa mở được. Em chọn ảnh có sẵn hoặc chụp bằn
 send:'Gửi cho anh',dl:'Tải về',saved:'Lưu rồi nè, anh mong được xem lắm',sentOk:'Đã chia sẻ',dlOk:'Đã tải về',
 storeNote:'Ảnh của em được lưu trên trình duyệt này, nên mỗi ngày em mở lịch trên cùng một điện thoại nhé.',
 posterT:'Poster của chúng mình',posterS:'Mỗi ngăn kéo thêm hai tấm ảnh, của em và của {from}, đặt cạnh nhau. Poster sẽ hoàn thành vào ngày 24/12.',posterDl:'Tải lịch của chúng mình',print:'In',
-posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
+posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',dlIn:'Tải lịch · mở sau {t}',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
 scratchHint:'Anh giấu một bất ngờ cho em nè! Cào lớp vàng bằng ngón tay nhé',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
 giftWaiting:'Anh để một bất ngờ cho em ở ngăn {n} đó',backupNote:'Mỗi tấm em giữ cũng được gửi một bản cho anh.'},
 fr:{day:'Jour {n}',shoot:'Prendre la photo',retake:'Refaire',keep:'Garder',flip:'Changer de caméra',pick:'Importer une photo',useCam:'Utiliser la caméra',filters:'Filtre',frames:'Cadre',stickers:'Stickers',fmt:'Format : {f}',
@@ -741,7 +742,7 @@ function hideIntro(){const el=$('#intro');if(!introOpen)return;introOpen=false;e
 /* ---------- her calendar ---------- */
 function renderCalText(){document.documentElement.lang=LANG;document.title=t('title');$('#tTitle').textContent=t('title');$('#tSub').textContent=t('sub',{from:CFG.from});
   $('#langBtn').textContent=t('other');$('#storeNote').textContent=t('storeNote')+(backupOn()?' '+t('backupNote',{from:CFG.from}):'');
-  $('#posterDl').textContent=t('posterDl');$('#posterPrint').textContent=t('print');$('#pvBanner').hidden=!PREVIEW;
+  $('#posterDl').textContent=t('posterDl');$('#pvBanner').hidden=!PREVIEW;
   $('#iLine').textContent=t('introLine');$('#iName').textContent=CFG.to?t('introFor',{to:CFG.to}):t('introYou');$('#iHint').textContent=t('swipe')}
 const ST={opened:new Set(),un:-1,gw:-1};
 function sizeBox(){const b=$('#doors');if(!b||!b.clientWidth)return;const cs=getComputedStyle(b),cols=6,gap=parseFloat(cs.columnGap)||8,
@@ -754,7 +755,8 @@ async function renderDoors(){herURLs.forEach(u=>URL.revokeObjectURL(u));herURLs=
     const today=!PREVIEW&&u&&!op&&vnIdx(n)===i,area=D.w*D.h;
     parts.push(`<button type="button" class="door ${u?(op?'open':'avail'):'locked'}${today?' today':''}${D.cr?' cream':''}${area>=12?' big':area<=2?' small':''}" data-i="${i}" style="--w:${D.w};--h:${D.h};--c:${D.c};--r:${D.r}" aria-label="${esc(t('day',{n:i+1})+', '+fmtDate(d))}"><span class="in">${inner}</span><span class="leaf"><span><span class="num">${i+1}</span><span class="dt">${vnd(i)}</span></span></span></button>`)}
   ST.un=un;$('#doors').innerHTML=parts.join('');sizeBox()}
-function renderStatus(){const el=$('#status'),n=now();
+function dlState(){const b=$('#posterDl');if(!b)return;const lock=!PREVIEW&&now()<openAt(11);b.disabled=lock;b.textContent=lock?t('dlIn',{t:dur(openAt(11)-now())}):t('posterDl')}
+function renderStatus(){dlState();const el=$('#status'),n=now();
   if(!PREVIEW&&n<openAt(0)){el.textContent=t('startsIn',{t:dur(openAt(0)-n)});return}
   let next=-1;if(!PREVIEW)for(let i=0;i<12;i++)if(n<openAt(i)){next=i;break}
   const last=next<0?11:next-1;
@@ -840,8 +842,7 @@ async function posterCanvas(){try{await document.fonts.ready}catch(e){}const img
       x.fillStyle='rgba(239,227,200,.94)';x.beginPath();x.arc(rx+34,ry+34,24,0,7);x.fill();x.fillStyle='#a3132a';x.font='500 28px "Playfair Display", Georgia, serif';x.textBaseline='middle';x.fillText(i+1,rx+34,ry+36);x.textBaseline='alphabetic'}
     else{x.fillStyle=D.cr?'#a3132a':'#efe3c8';const nf=Math.round(Math.min(rw,rh)*.4);x.font=`400 ${nf}px "Playfair Display", Georgia, serif`;x.textBaseline='middle';x.fillText(i+1,rx+rw/2,ry+rh/2-nf*.12);x.globalAlpha=.75;x.font=`500 ${Math.round(nf*.24)}px "Be Vietnam Pro", system-ui, sans-serif`;x.fillText(vnd(i),rx+rw/2,ry+rh/2+nf*.48);x.globalAlpha=1;x.textBaseline='alphabetic'}});
   x.save();x.fillStyle='#ffd447';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=18;let ff=170;do{x.font=`700 ${ff}px "Dancing Script", cursive`;ff-=6}while(x.measureText(t('posterFoot')).width>W-240&&ff>60);x.fillText(t('posterFoot'),W/2,H-150);x.restore();return cv}
-$('#posterDl').onclick=async()=>(await posterCanvas()).toBlob(b=>{if(b){download(b,LANG==='vi'?'giang-sinh-cua-chung-minh.jpg':'our-christmas.jpg');toast(t('dlOk'))}},'image/jpeg',.9);
-$('#posterPrint').onclick=async()=>(await posterCanvas()).toBlob(b=>{if(!b)return;const im=$('#printImg');im.onload=()=>setTimeout(()=>window.print(),60);im.src=URL.createObjectURL(b)},'image/jpeg',.92);
+$('#posterDl').onclick=async()=>{if($('#posterDl').disabled)return;return (await posterCanvas()).toBlob(b=>{if(b){download(b,LANG==='vi'?'giang-sinh-cua-chung-minh.jpg':'our-christmas.jpg');toast(t('dlOk'))}},'image/jpeg',.9)};
 $('#langBtn').onclick=()=>{LANG=LANG==='vi'?'en':'vi';LS.set('lang',LANG);renderCalText();refreshCal()};
 function tick(){if(MODE!=='cal')return;let un=0;for(let i=0;i<12;i++)if(unlocked(i))un++;if(un!==ST.un)refreshCal();else renderStatus()}
 setInterval(tick,30000);
