@@ -558,7 +558,7 @@ function drawFace(x,w,h,faces,fx,tm){if(!fx||!faces)return;
       const r=rng(17),tt=(tm||0)/1000;x.globalAlpha=.95;
       for(let k=0;k<26;k++){const side=(r()-.5)*2.4,sp=.25+r()*.5,ph=r(),fall=((tt*sp*.35+ph)%1)*1.5-.45,[px,py]=along(tx,ty,side*fw),[qx,qy]=up(px,py,fw*(.55-fall));
         flake(x,qx,qy,fw*(.03+r()*.035),tt*sp+ph*6,'#fff')}}
-    else if(fx===6){for(const[k,sg]of[['cl',-1],['cr',1]]){const[ex,ey]=P(k),[cx,cy]=up(...along(ex,ey,sg*fw*.1),fw*.04),im=FIMG.elfear;if(im&&im.complete&&im.naturalWidth){const wd=fw*.5,hh=wd*im.naturalHeight/im.naturalWidth;x.save();x.translate(cx,cy);x.rotate(ang);x.scale(-sg,1);x.drawImage(im,-wd*.85,-hh*.9,wd,hh);x.restore()}}
+    else if(fx===6){
       const[cx,cy]=up(tx,ty,fw*.04);img('elfPng',cx,cy,fw*1.45,.5,.9)}
     else if(fx===7){const[l0,l1]=up(...P('cl'),fw*.05),[r0,r1]=up(...P('cr'),fw*.05),[hx,hy]=up(tx,ty,fw*.34);x.lineCap='round';x.strokeStyle='#e04a6a';x.lineWidth=fw*.07;x.beginPath();x.moveTo(l0,l1);x.quadraticCurveTo(hx,hy,r0,r1);x.stroke();
       for(const[cx,cy]of[[l0,l1],[r0,r1]]){const g=x.createRadialGradient(cx-fw*.04,cy-fw*.05,fw*.02,cx,cy,fw*.19);g.addColorStop(0,'#fff');g.addColorStop(.55,'#ffd1dc');g.addColorStop(1,'#f28aa6');x.fillStyle=g;x.beginPath();
