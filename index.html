@@ -95,6 +95,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(min-width:700px){.box{gap:12px;padding:14px}}
 .narrow{max-width:760px}
 .door .in{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:#2a080d;box-shadow:inset 0 4px 12px rgba(0,0,0,.6);display:flex;gap:2px}
+.door.open .in{background:linear-gradient(90deg,#fffaf0,#fffaf0) center/3px 100% no-repeat,#d9b46a;gap:3px;border:2px solid #fffaf0;outline:1.5px solid #d9b46a;box-shadow:none}
 .door .in>img,.door .in>.half{flex:1 1 0;width:50%;height:100%;object-fit:cover;display:block}
 .door .half{display:grid;place-items:center;background:#3a0b12;color:rgba(239,227,200,.6)}.door .half svg{width:clamp(16px,28%,34px);height:auto}
 .door .badge{position:absolute;left:6px;top:6px;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:rgba(239,227,200,.94);color:var(--red);font:500 14px/26px "Playfair Display",Georgia,serif}
@@ -291,7 +292,7 @@ camNo:'Your camera isn’t available here. Choose a photo, or take one with your
 send:'Send it to me',dl:'Download',saved:'Saved! I can’t wait to see it',sentOk:'Shared',dlOk:'Downloaded',
 storeNote:'Your photos stay in this browser, so open the calendar on the same phone each day.',
 posterT:'Our poster',posterS:'Every drawer adds two photos, yours and {from}’s, side by side in the same box. It will be complete on December 24.',posterDl:'Download our calendar',print:'Print',
-posterTitle:'Christmas 2026',posterFoot:'Merry christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',faceTab:'Face',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
+posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
 scratchHint:'I hid a surprise for you! Scratch the gold with your finger',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
 giftWaiting:'I left you a surprise in drawer {n}',backupNote:'A copy of each photo you keep comes to me too.'},
 vi:{title:'12 ngày photobooth và nhiều hơn nữa',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
@@ -304,7 +305,7 @@ camNo:'Camera chưa mở được. Em chọn ảnh có sẵn hoặc chụp bằn
 send:'Gửi cho anh',dl:'Tải về',saved:'Lưu rồi nè, anh mong được xem lắm',sentOk:'Đã chia sẻ',dlOk:'Đã tải về',
 storeNote:'Ảnh của em được lưu trên trình duyệt này, nên mỗi ngày em mở lịch trên cùng một điện thoại nhé.',
 posterT:'Poster của chúng mình',posterS:'Mỗi ngăn kéo thêm hai tấm ảnh, của em và của {from}, đặt cạnh nhau. Poster sẽ hoàn thành vào ngày 24/12.',posterDl:'Tải lịch của chúng mình',print:'In',
-posterTitle:'Giáng sinh 2026',posterFoot:'12 ngày, 24 tấm ảnh',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',faceTab:'Khuôn mặt',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
+posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
 scratchHint:'Anh giấu một bất ngờ cho em nè! Cào lớp vàng bằng ngón tay nhé',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
 giftWaiting:'Anh để một bất ngờ cho em ở ngăn {n} đó',backupNote:'Mỗi tấm em giữ cũng được gửi một bản cho anh.'},
 fr:{day:'Jour {n}',shoot:'Prendre la photo',retake:'Refaire',keep:'Garder',flip:'Changer de caméra',pick:'Importer une photo',useCam:'Utiliser la caméra',filters:'Filtre',frames:'Cadre',stickers:'Stickers',fmt:'Format : {f}',
@@ -525,9 +526,9 @@ const stkImage=k=>imgCache[k]||(imgCache[k]=new Promise((res,rej)=>{const im=new
 
 /* ---------- face filters (MediaPipe face landmarks, runs in the browser) ---------- */
 const MP_BASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3',MP_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-const FX=[{en:'None',vi:'Không',fr:'Aucun'},{en:'Santa hat',vi:'Mũ Noel',fr:'Bonnet'},{en:'Reindeer',vi:'Tuần lộc',fr:'Renne'},{en:'Holly crown',vi:'Vương miện lá',fr:'Couronne de houx'},{en:'Star glasses',vi:'Kính ngôi sao',fr:'Lunettes étoiles'},{en:'Snow & blush',vi:'Tuyết & má hồng',fr:'Neige et joues roses'},{en:'Elf',vi:'Chú lùn',fr:'Lutin'},{en:'Star tiara',vi:'Vương miện sao',fr:'Diadème étoilé'},{en:'Mistletoe',vi:'Tầm gửi',fr:'Gui'},{en:'Heart glasses',vi:'Kính trái tim',fr:'Lunettes cœur'}];
-FX.forEach((f,i)=>f.id=i<7?i:i+1); // filter 7 (earmuffs) was removed
-const FIMG={};['hat','antlers','nose','holly','elfhat','elfear','mistle'].forEach(k=>{const im=new Image();im.src=stkSrc(k);FIMG[k]=im});
+const FX=[{id:0,en:'None',vi:'Không',fr:'Aucun'},{id:1,en:'Santa hat',vi:'Mũ Noel',fr:'Bonnet'},{id:2,en:'Reindeer',vi:'Tuần lộc',fr:'Renne'},{id:3,en:'Holly crown',vi:'Vương miện lá',fr:'Couronne de houx'},{id:4,en:'Star glasses',vi:'Kính ngôi sao',fr:'Lunettes étoiles'},{id:5,en:'Snow & blush',vi:'Tuyết & má hồng',fr:'Neige et joues roses'},{id:6,en:'Elf',vi:'Chú lùn',fr:'Lutin'},{id:8,en:'Star tiara',vi:'Vương miện sao',fr:'Diadème étoilé'},{id:10,en:'Heart glasses',vi:'Kính trái tim',fr:'Lunettes cœur'}];
+const FIMG={};[['santaPng','assets/santa-hat.png'],['elfPng','assets/elf-hat.png']].forEach(([k,u])=>{const im=new Image();im.src=u;FIMG[k]=im});
+['hat','antlers','nose','holly','elfhat','elfear','mistle'].forEach(k=>{const im=new Image();im.src=stkSrc(k);FIMG[k]=im});
 let faceP=null,lastTs=0;const tsNext=()=>{const n=performance.now();lastTs=n>lastTs?n:lastTs+1;return lastTs};
 function loadFace(){if(window.__faceMock)return Promise.resolve(window.__faceMock);
   if(!faceP){faceP=(async()=>{const m=await import(MP_BASE+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(MP_BASE+'/wasm');
@@ -545,7 +546,7 @@ function drawFace(x,w,h,faces,fx,tm){if(!fx||!faces)return;
     const[tx,ty]=P('top'),up=(px,py,d)=>[px+sa*d,py-ca*d],along=(px,py,d)=>[px+ca*d,py+sa*d];
     const img=(k,cx,cy,wd,ox,oy,rot)=>{const im=FIMG[k];if(!im||!im.complete||!im.naturalWidth)return;const hh=wd*im.naturalHeight/im.naturalWidth;x.save();x.translate(cx,cy);x.rotate(ang+(rot||0));x.drawImage(im,-wd*ox,-hh*oy,wd,hh);x.restore()};
     x.save();
-    if(fx===1){const[cx,cy]=up(tx,ty,fw*.06);img('hat',cx,cy,fw*1.45,.5,.82)}
+    if(fx===1){const[cx,cy]=up(tx,ty,fw*.02);img('santaPng',cx,cy,fw*1.7,.4,.6,-.4)}
     else if(fx===2){const[cx,cy]=up(tx,ty,fw*.02);img('antlers',cx,cy,fw*1.75,.5,.93);const[nx,ny]=P('nose');img('nose',nx,ny,fw*.26,.5,.5)}
     else if(fx===3){for(const o of[-.42,-.14,.14,.42]){const[bx2,by2]=along(tx,ty,o*fw),[cx,cy]=up(bx2,by2,fw*(.08-o*o*.55));img('holly',cx,cy,fw*.68,.5,.62,o*1.2)}}
     else if(fx===4){let[e1x,e1y]=P('il'),[e2x,e2y]=P('ir');if(e2x<e1x)[e1x,e1y,e2x,e2y]=[e2x,e2y,e1x,e1y];const R=fw*.21;
@@ -557,7 +558,7 @@ function drawFace(x,w,h,faces,fx,tm){if(!fx||!faces)return;
       for(let k=0;k<26;k++){const side=(r()-.5)*2.4,sp=.25+r()*.5,ph=r(),fall=((tt*sp*.35+ph)%1)*1.5-.45,[px,py]=along(tx,ty,side*fw),[qx,qy]=up(px,py,fw*(.55-fall));
         flake(x,qx,qy,fw*(.03+r()*.035),tt*sp+ph*6,'#fff')}}
     else if(fx===6){for(const[k,sg]of[['cl',-1],['cr',1]]){const[ex,ey]=P(k),[cx,cy]=up(...along(ex,ey,sg*fw*.1),fw*.04),im=FIMG.elfear;if(im&&im.complete&&im.naturalWidth){const wd=fw*.5,hh=wd*im.naturalHeight/im.naturalWidth;x.save();x.translate(cx,cy);x.rotate(ang);x.scale(-sg,1);x.drawImage(im,-wd*.85,-hh*.9,wd,hh);x.restore()}}
-      const[cx,cy]=up(tx,ty,fw*.06);img('elfhat',cx,cy,fw*1.45,.5,.82)}
+      const[cx,cy]=up(tx,ty,fw*.04);img('elfPng',cx,cy,fw*1.45,.5,.9)}
     else if(fx===7){const[l0,l1]=up(...P('cl'),fw*.05),[r0,r1]=up(...P('cr'),fw*.05),[hx,hy]=up(tx,ty,fw*.34);x.lineCap='round';x.strokeStyle='#e04a6a';x.lineWidth=fw*.07;x.beginPath();x.moveTo(l0,l1);x.quadraticCurveTo(hx,hy,r0,r1);x.stroke();
       for(const[cx,cy]of[[l0,l1],[r0,r1]]){const g=x.createRadialGradient(cx-fw*.04,cy-fw*.05,fw*.02,cx,cy,fw*.19);g.addColorStop(0,'#fff');g.addColorStop(.55,'#ffd1dc');g.addColorStop(1,'#f28aa6');x.fillStyle=g;x.beginPath();
         for(let k=0;k<14;k++){const a=k/14*Math.PI*2,q=fw*(k%2?.17:.19);x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.fill()}}
@@ -628,13 +629,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function openBooth(o){
   stopCam();if(ro){ro.disconnect();ro=null}
   const[W,H]=FMTS[fmtOf(o.day)];
-  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:o.frame!=null&&FRAMES[o.frame]&&FRAMES[o.frame].duo?o.frame:LAST.fr,stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
+  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:o.frame!=null&&FRAMES[o.frame]&&FRAMES[o.frame].duo?o.frame:LAST.fr,lockFr:o.mode==='her'&&o.frame!=null&&!!(FRAMES[o.frame]&&FRAMES[o.frame].duo),stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
   showSheet(`<h2 class="sh-t" id="bTitle"></h2><p class="fmt" id="bFmt"></p><div class="booth"><div class="stage" id="stage" style="--ar:${W/H}"><video id="vid" playsinline muted autoplay></video><canvas id="still" width="${W}" height="${H}" hidden></canvas><canvas id="faceCv" class="ov"></canvas><canvas id="frameCv" class="ov"></canvas><div id="stk" class="stk-layer"></div><div id="cnt" class="count" hidden></div><div id="flash" class="flash"></div><p id="camMsg" class="cam-msg"></p></div>
     <div class="tools"><div class="tabs" id="tabs"></div><div id="chips" class="chips"></div><p class="hint">${esc(t('hint'))}</p></div></div><div class="bar" id="bar"></div><input type="file" id="file" accept="image/*" hidden>`);
   boothTitle();renderTabs();renderChips();applyLook();renderStk();renderBar();bindStage();if(B.fx)ensureFace();
   $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){B.tab=b.dataset.tab;renderTabs();renderChips()}};
   $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if('bg'in d){setBg(+d.bg)}else if('x'in d){B.fx=LAST.fx=+d.x;renderChips();if(B.fx)ensureFace();else{drawFaceOverlay(null);$('#camMsg').textContent=''}}else if('f'in d){B.filter=LAST.f=+d.f;applyLook();renderChips()}else if('fr'in d){B.frame=LAST.fr=+d.fr;drawOverlay();renderChips()}else if('k'in d)addSticker(d.k)};
+    if('bg'in d){setBg(+d.bg)}else if('x'in d){B.fx=LAST.fx=+d.x;renderChips();if(B.fx)ensureFace();else{drawFaceOverlay(null);$('#camMsg').textContent=''}}else if('f'in d){B.filter=LAST.f=+d.f;applyLook();renderChips()}else if('fr'in d){if(B.lockFr)return;B.frame=LAST.fr=+d.fr;drawOverlay();renderChips()}else if('k'in d)addSticker(d.k)};
   $('#bar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!B)return;const a=b.dataset.a;
     if(a==='shoot')shoot();else if(a==='pick')$('#file').click();else if(a==='cam')startCam();
     else if(a==='flip'){B.facing=B.facing==='user'?'environment':'user';startCam()}
@@ -651,6 +652,7 @@ function renderChips(){const c=$('#chips'),L=UI();if(!c)return;
   if(B.tab==='f')c.innerHTML=FILTERS.map((f,i)=>`<button type="button" class="chip" data-f="${i}" aria-pressed="${B.filter===i}">${esc(f[L]||f.en)}</button>`).join('');
   else if(B.tab==='bg')c.innerHTML=B.still?[`<button type="button" class="chip" data-bg="0" aria-pressed="${B.bg===0}">${esc(t('bgNone'))}</button>`].concat(BGS.map((g,i)=>`<button type="button" class="sk bgk" data-bg="${i+1}" aria-pressed="${B.bg===i+1}" aria-label="${esc(g[L]||g.en)}"><img src="${esc(g.src)}" alt=""></button>`)).join(''):`<p class="hint">${esc(t('bgFirst'))}</p>`;
   else if(B.tab==='x')c.innerHTML=FX.map(f=>`<button type="button" class="chip" data-x="${f.id}" aria-pressed="${B.fx===f.id}">${esc(f[L]||f.en)}</button>`).join('');
+  else if(B.tab==='fr'&&B.lockFr)c.innerHTML=`<button type="button" class="chip" aria-pressed="true" disabled>${esc(FRAMES[B.frame][L]||FRAMES[B.frame].en)}</button><p class="hint">${esc(t('duoLocked',{from:CFG.from}))}</p>`;
   else if(B.tab==='fr')c.innerHTML=FRAMES.map((f,i)=>`<button type="button" class="chip" data-fr="${i}" aria-pressed="${B.frame===i}">${esc(f[L]||f.en)}</button>`).join('');
   else c.innerHTML=stickerKinds().map(k=>`<button type="button" class="sk${k.startsWith('tx:')?' tx':''}" data-k="${esc(k)}" aria-label="${esc(k.replace('tx:',''))}"><img src="${esc(stkSrc(k))}" alt=""></button>`).join('')}
 function applyLook(){const f=cssF(FILTERS[B.filter].ops);$('#vid').style.filter=f;$('#still').style.filter=f;drawOverlay()}
@@ -824,7 +826,7 @@ function bindScratch(cv,card,onDone){if(!cv)return;const x=cv.getContext('2d',{w
 const PSPECK=makeSpeck(520,2.4,21);
 async function posterCanvas(){try{await document.fonts.ready}catch(e){}const imgs=[];
   for(let i=0;i<12;i++){const h=await hisPhotoURL(i),rb=await DB.get(RK(i)),ru=rb?URL.createObjectURL(rb):null;imgs.push([await loadURL(h),await loadURL(ru)]);if(ru)URL.revokeObjectURL(ru)}
-  const W=1800,mX=140,g=20,u=(W-2*mX-5*g)/6,top=560,mh=13*u+12*g,H=Math.round(top+mh+300),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const W=1800,mX=140,g=20,u=(W-2*mX-5*g)/6,top=560,mh=13*u+12*g,H=Math.round(top+mh+430),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle='#7a0c19';x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(PSPECK,'repeat');x.fillRect(0,0,W,H);
   x.textAlign='center';x.fillStyle='#f8efe0';let fs=130;do{x.font=`400 ${fs}px "Playfair Display", Georgia, serif`;fs-=6}while(x.measureText(t('posterTitle')).width>W-260&&fs>50);
   x.fillText(t('posterTitle'),W/2,300);x.font='500 46px "Be Vietnam Pro", system-ui, sans-serif';x.fillStyle='rgba(248,239,224,.8)';
@@ -833,10 +835,11 @@ async function posterCanvas(){try{await document.fonts.ready}catch(e){}const img
   DAYS.forEach((D,i)=>{const rx=mX+(D.c-1)*(u+g),ry=top+(D.r-1)*(u+g),rw=D.w*u+(D.w-1)*g,rh=D.h*u+(D.h-1)*g,[a,b]=imgs[i];
     x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=12;x.shadowOffsetY=4;x.fillStyle=D.cr?'#e6d6b2':'#b51b32';rrect(x,rx,ry,rw,rh,8);x.fill();x.restore();
     if(a||b){x.save();rrect(x,rx,ry,rw,rh,8);x.clip();x.fillStyle='#3a0b12';x.fillRect(rx,ry,rw,rh);const hw=(rw-4)/2;
-      [a,b].forEach((im,k)=>{if(im)coverDraw(x,im,im.naturalWidth,im.naturalHeight,rx+k*(hw+4),ry,hw,rh,false)});x.restore();
+      [a,b].forEach((im,k)=>{if(im)coverDraw(x,im,im.naturalWidth,im.naturalHeight,rx+k*(hw+4),ry,hw,rh,false)});x.fillStyle='#fffaf0';x.fillRect(rx+hw-2,ry,8,rh);x.fillStyle='#d9b46a';x.fillRect(rx+hw+1,ry,2,rh);x.restore();
+      x.save();rrect(x,rx+3,ry+3,rw-6,rh-6,7);x.lineWidth=6;x.strokeStyle='#fffaf0';x.stroke();rrect(x,rx+.5,ry+.5,rw-1,rh-1,8);x.lineWidth=3;x.strokeStyle='#d9b46a';x.stroke();x.restore();
       x.fillStyle='rgba(239,227,200,.94)';x.beginPath();x.arc(rx+34,ry+34,24,0,7);x.fill();x.fillStyle='#a3132a';x.font='500 28px "Playfair Display", Georgia, serif';x.textBaseline='middle';x.fillText(i+1,rx+34,ry+36);x.textBaseline='alphabetic'}
     else{x.fillStyle=D.cr?'#a3132a':'#efe3c8';const nf=Math.round(Math.min(rw,rh)*.4);x.font=`400 ${nf}px "Playfair Display", Georgia, serif`;x.textBaseline='middle';x.fillText(i+1,rx+rw/2,ry+rh/2-nf*.12);x.globalAlpha=.75;x.font=`500 ${Math.round(nf*.24)}px "Be Vietnam Pro", system-ui, sans-serif`;x.fillText(vnd(i),rx+rw/2,ry+rh/2+nf*.48);x.globalAlpha=1;x.textBaseline='alphabetic'}});
-  x.fillStyle='rgba(248,239,224,.62)';x.font='600 40px "Be Vietnam Pro", system-ui, sans-serif';x.fillText(t('posterFoot'),W/2,H-120);return cv}
+  x.save();x.fillStyle='#ffd447';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=18;let ff=170;do{x.font=`700 ${ff}px "Dancing Script", cursive`;ff-=6}while(x.measureText(t('posterFoot')).width>W-240&&ff>60);x.fillText(t('posterFoot'),W/2,H-150);x.restore();return cv}
 $('#posterDl').onclick=async()=>(await posterCanvas()).toBlob(b=>{if(b){download(b,LANG==='vi'?'giang-sinh-cua-chung-minh.jpg':'our-christmas.jpg');toast(t('dlOk'))}},'image/jpeg',.9);
 $('#posterPrint').onclick=async()=>(await posterCanvas()).toBlob(b=>{if(!b)return;const im=$('#printImg');im.onload=()=>setTimeout(()=>window.print(),60);im.src=URL.createObjectURL(b)},'image/jpeg',.92);
 $('#langBtn').onclick=()=>{LANG=LANG==='vi'?'en':'vi';LS.set('lang',LANG);renderCalText();refreshCal()};
