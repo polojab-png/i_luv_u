@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giáng sinh">
-<title>Our 12 days of Christmas</title>
+<title>12 days of photobooth and more</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23a3132a'/%3E%3Cpath d='M50 84C30 68 14 56 14 38c0-12 9-20 20-20 7 0 13 4 16 10 3-6 9-10 16-10 11 0 20 8 20 20 0 18-16 30-36 46z' fill='%23efe3c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <main id="cal" hidden>
   <div id="pvBanner" class="pv" hidden>Aperçu : tes brouillons, toutes les cases ouvertes, seulement sur cet appareil. <a href="#preparation">Retour au studio</a></div>
   <header class="wrap narrow top">
-    <div><h1 id="tTitle">Our 12 days of Christmas</h1><p id="tSub" class="sub"></p></div>
+    <div><h1 id="tTitle">12 days of photobooth and more</h1><p id="tSub" class="sub"></p></div>
     <button id="langBtn" class="btn ghost sm" type="button"></button>
   </header>
   <section class="wrap narrow">
@@ -281,7 +281,7 @@ let LANG=LS.get('lang')||((navigator.language||'').toLowerCase().startsWith('vi'
 
 /* ---------- texts (edit freely) ---------- */
 const T={
-en:{title:'12 days of Christmas',sub:'Behind each drawer there’s a photo I took for you. Open today’s, then take one for me: our two photos will sit side by side.',other:'Tiếng Việt',
+en:{title:'12 days of photobooth and more',sub:'Behind each drawer there’s a photo I took for you. Open today’s, then take one for me: our two photos will sit side by side.',other:'Tiếng Việt',
 introLine:'Advent calendar',introFor:'for {to}',introYou:'for you',swipe:'Swipe up to open',
 startsIn:'Your first drawer opens in {t}',nextIn:'Your next drawer opens in {t}',todayOpen:'Today’s drawer is waiting for you',allOpen:'All 12 drawers are open. Merry Christmas, my love!',
 day:'Day {n}',locked:'Not yet! This one opens on {d}.',noPhoto:'I haven’t put this photo in yet. ',msgFrom:'{from}',you:'You',yourTurn:'Your turn',fmt:'Today’s format: {f}',
@@ -294,7 +294,7 @@ posterT:'Our poster',posterS:'Every drawer adds two photos, yours and {from}’s
 posterTitle:'Christmas 2026',posterFoot:'Merry christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',faceTab:'Face',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
 scratchHint:'I hid a surprise for you! Scratch the gold with your finger',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
 giftWaiting:'I left you a surprise in drawer {n}',backupNote:'A copy of each photo you keep comes to me too.'},
-vi:{title:'12 ngày Giáng sinh của chúng mình',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
+vi:{title:'12 ngày photobooth và nhiều hơn nữa',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
 introLine:'Lịch đếm ngược Giáng sinh',introFor:'cho {to}',introYou:'cho em',swipe:'Vuốt lên để mở',
 startsIn:'Ngăn kéo đầu tiên của em sẽ mở sau {t}',nextIn:'Ngăn kéo tiếp theo mở sau {t} nha',todayOpen:'Ngăn kéo hôm nay đang chờ em đó',allOpen:'Cả 12 ngăn kéo đã mở rồi. Giáng sinh vui vẻ nha em yêu!',
 day:'Ngày {n}',locked:'Chưa tới đâu! Kiên nhẫn chút nha, ngăn này mở vào ngày {d}.',noPhoto:'Anh chưa kịp để ảnh vào ngăn này. Em quay lại sau chút nhé!',msgFrom:'{from}',you:'Em',yourTurn:'Đến lượt em',fmt:'Khổ ảnh hôm nay: {f}',
@@ -304,7 +304,7 @@ camNo:'Camera chưa mở được. Em chọn ảnh có sẵn hoặc chụp bằn
 send:'Gửi cho anh',dl:'Tải về',saved:'Lưu rồi nè, anh mong được xem lắm',sentOk:'Đã chia sẻ',dlOk:'Đã tải về',
 storeNote:'Ảnh của em được lưu trên trình duyệt này, nên mỗi ngày em mở lịch trên cùng một điện thoại nhé.',
 posterT:'Poster của chúng mình',posterS:'Mỗi ngăn kéo thêm hai tấm ảnh, của em và của {from}, đặt cạnh nhau. Poster sẽ hoàn thành vào ngày 24/12.',posterDl:'Tải lịch của chúng mình',print:'In',
-posterTitle:'Giáng sinh của chúng mình',posterFoot:'12 ngày, 24 tấm ảnh',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',faceTab:'Khuôn mặt',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
+posterTitle:'Giáng sinh 2026',posterFoot:'12 ngày, 24 tấm ảnh',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',faceTab:'Khuôn mặt',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
 scratchHint:'Anh giấu một bất ngờ cho em nè! Cào lớp vàng bằng ngón tay nhé',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
 giftWaiting:'Anh để một bất ngờ cho em ở ngăn {n} đó',backupNote:'Mỗi tấm em giữ cũng được gửi một bản cho anh.'},
 fr:{day:'Jour {n}',shoot:'Prendre la photo',retake:'Refaire',keep:'Garder',flip:'Changer de caméra',pick:'Importer une photo',useCam:'Utiliser la caméra',filters:'Filtre',frames:'Cadre',stickers:'Stickers',fmt:'Format : {f}',
@@ -341,6 +341,7 @@ async function hisPhotoURL(i){
 async function hisMsg(i){
   if(!unlocked(i))return'';if(PREVIEW){const d=await DB.get('draft:'+i);return d&&d.msg||''}
   const e=(RAW.days||[])[i];if(!e||!e.m)return'';try{return new TextDecoder().decode(scr(fromB64(e.m),seedOf(i,77)))}catch(err){return''}}
+async function hisFrame(i){if(PREVIEW){const d=await DB.get('draft:'+i);return d&&d.frame!=null?d.frame:null}const e=(RAW.days||[])[i];return e&&e.f!=null?e.f:null}
 async function hisGift(i){ // a surprise only exists for her once the drawer is open
   if(!unlocked(i))return null;let g=null;
   if(PREVIEW){const d=await DB.get('draft:'+i);g=d&&d.gift||null}
@@ -469,8 +470,23 @@ function drawRibbon(x,w,h){const k=kk(w,h),bw=70*k,vx=w*.8,hy=h*.16;x.save();x.f
   x.fillStyle='#a50d24';for(const s of[-1,1]){x.beginPath();x.ellipse(vx+s*bw*1.1,hy-bw*.2,bw*1.2,bw*.6,s*-.5,0,7);x.fill()}
   x.fillStyle='#c8102e';for(const s of[-1,1]){x.beginPath();x.moveTo(vx,hy);x.lineTo(vx+s*bw*1.3,hy+bw*2.2);x.lineTo(vx+s*bw*.5,hy+bw*2);x.closePath();x.fill()}
   x.fillStyle='#e0213f';x.beginPath();x.arc(vx,hy,bw*.55,0,7);x.fill();x.restore()}
+/* duo frames are drawn across both photos of a drawer: his photo shows the left half, hers the right half */
+function duo(fn){return(x,w,h,o)=>{x.save();x.beginPath();x.rect(0,0,w,h);x.clip();if(o&&o.side==='R')x.translate(-w,0);fn(x,2*w,h);x.restore()}}
+function duoHeart(x,W,h){const k=kk(W,h),R=Math.min(W/2.6,h/2.1)*.9,cx=W/2,cy=h*.52;x.save();
+  x.shadowColor='rgba(255,90,120,.9)';x.shadowBlur=26*k;heartPath(x,cx,cy,R,0);x.strokeStyle='#fff';x.lineWidth=16*k;x.stroke();
+  x.shadowBlur=0;heartPath(x,cx,cy,R,0);x.strokeStyle='#ff5d7a';x.lineWidth=7*k;x.stroke();
+  const r=rng(23),cols=['#ff5d7a','#ffb3c1','#fff'];for(let i=0;i<26;i++){const a=r()*Math.PI*2,d=R*(1.15+r()*.5);x.globalAlpha=.75+r()*.25;x.fillStyle=cols[(r()*3)|0];heartPath(x,cx+Math.cos(a)*d*1.2,cy+Math.sin(a)*d*.9,(8+r()*14)*k,(r()-.5)*.8);x.fill()}
+  x.restore()}
+function duoBanner(x,W,h){const k=kk(W,h),bh=Math.min(h*.13,120*k),y=h*.06,m=W*.04;x.save();
+  x.fillStyle='#8e0f22';for(const s of[0,1]){const ex=s?W-m:m;x.beginPath();x.moveTo(ex,y+bh*.25);x.lineTo(ex+(s?1:-1)*bh*.9,y+bh*.25);x.lineTo(ex+(s?1:-1)*bh*.55,y+bh*.75);x.lineTo(ex+(s?1:-1)*bh*.9,y+bh*1.25);x.lineTo(ex,y+bh*1.25);x.closePath();x.fill()}
+  x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=10*k;x.fillStyle='#c8102e';x.fillRect(m,y,W-2*m,bh);x.shadowBlur=0;
+  x.fillStyle='rgba(255,255,255,.18)';x.fillRect(m,y+bh*.12,W-2*m,bh*.08);
+  x.fillStyle='#fff6e8';let fs=bh*.72;x.font=`700 ${fs}px "Dancing Script", cursive`;while(x.measureText('Merry Christmas').width>W*.8&&fs>10){fs-=2;x.font=`700 ${fs}px "Dancing Script", cursive`}
+  x.textAlign='center';x.textBaseline='middle';x.fillText('Merry Christmas',W/2,y+bh*.55);x.restore()}
 const FRAMES=[{en:'None',vi:'Không khung',fr:'Aucun',draw(){}},{en:'Snowfall',vi:'Tuyết rơi',fr:'Neige',draw:drawSnow},{en:'Fairy lights',vi:'Đèn nháy',fr:'Guirlande',draw:drawLights},
-  {en:'Fir garland',vi:'Dây thông',fr:'Sapin',draw:drawGarland},{en:'Polaroid',vi:'Polaroid',fr:'Polaroid',draw:drawPolaroid},{en:'Frost',vi:'Sương giá',fr:'Givre',draw:drawFrost},{en:'Hearts',vi:'Trái tim',fr:'Cœurs',draw:drawHearts},{en:'Gift ribbon',vi:'Ruy băng',fr:'Ruban cadeau',draw:drawRibbon}];
+  {en:'Fir garland',vi:'Dây thông',fr:'Sapin',draw:drawGarland},{en:'Polaroid',vi:'Polaroid',fr:'Polaroid',draw:drawPolaroid},{en:'Frost',vi:'Sương giá',fr:'Givre',draw:drawFrost},{en:'Hearts',vi:'Trái tim',fr:'Cœurs',draw:drawHearts},{en:'Gift ribbon',vi:'Ruy băng',fr:'Ruban cadeau',draw:drawRibbon},
+  {en:'Heart (duo)',vi:'Trái tim đôi',fr:'Cœur (duo)',duo:1,draw:duo(duoHeart)},{en:'Lights (duo)',vi:'Đèn nháy đôi',fr:'Guirlande (duo)',duo:1,draw:duo((x,w,h)=>drawLights(x,w,h))},
+  {en:'Banner (duo)',vi:'Băng rôn đôi',fr:'Banderole (duo)',duo:1,draw:duo(duoBanner)},{en:'Snow (duo)',vi:'Tuyết đôi',fr:'Neige (duo)',duo:1,draw:duo((x,w,h)=>drawSnow(x,w,h))}];
 
 /* ---------- stickers ---------- */
 const SV='xmlns="http://www.w3.org/2000/svg"';
@@ -612,7 +628,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function openBooth(o){
   stopCam();if(ro){ro.disconnect();ro=null}
   const[W,H]=FMTS[fmtOf(o.day)];
-  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:LAST.fr,stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
+  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:o.frame!=null&&FRAMES[o.frame]&&FRAMES[o.frame].duo?o.frame:LAST.fr,stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
   showSheet(`<h2 class="sh-t" id="bTitle"></h2><p class="fmt" id="bFmt"></p><div class="booth"><div class="stage" id="stage" style="--ar:${W/H}"><video id="vid" playsinline muted autoplay></video><canvas id="still" width="${W}" height="${H}" hidden></canvas><canvas id="faceCv" class="ov"></canvas><canvas id="frameCv" class="ov"></canvas><div id="stk" class="stk-layer"></div><div id="cnt" class="count" hidden></div><div id="flash" class="flash"></div><p id="camMsg" class="cam-msg"></p></div>
     <div class="tools"><div class="tabs" id="tabs"></div><div id="chips" class="chips"></div><p class="hint">${esc(t('hint'))}</p></div></div><div class="bar" id="bar"></div><input type="file" id="file" accept="image/*" hidden>`);
   boothTitle();renderTabs();renderChips();applyLook();renderStk();renderBar();bindStage();if(B.fx)ensureFace();
@@ -640,7 +656,7 @@ function renderChips(){const c=$('#chips'),L=UI();if(!c)return;
 function applyLook(){const f=cssF(FILTERS[B.filter].ops);$('#vid').style.filter=f;$('#still').style.filter=f;drawOverlay()}
 function caption(){const d=dayDate(B.day);return`${B.mode==='studio'?CFG.from:(CFG.to||t('you'))} · ${pad2(d.getDate())}.${pad2(d.getMonth()+1)}`}
 function drawOverlay(){if(!B)return;const cv=$('#frameCv'),st=$('#stage');if(!cv||!st)return;const w=st.clientWidth,h=st.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);FRAMES[B.frame].draw(x,w,h,{caption:caption()})}
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);FRAMES[B.frame].draw(x,w,h,{side:B.mode==='studio'?'L':'R',caption:caption()})}
 function renderStk(){const L=$('#stk');if(!L)return;L.innerHTML=B.stickers.map(s=>`<div class="stk${B.sel===s.id?' sel':''}" data-id="${s.id}"><img src="${esc(stkSrc(s.k))}" alt="" draggable="false">${B.sel===s.id?`<span class="h-del" aria-label="${esc(t('del'))}">×</span><span class="h-rot">${ICON.rot}</span>`:''}</div>`).join('');B.stickers.forEach(place)}
 function place(s){const el=$(`#stk [data-id="${s.id}"]`);if(!el)return;el.style.left=s.x*100+'%';el.style.top=s.y*100+'%';el.style.width=s.s*100+'%';el.style.transform=`translate(-50%,-50%) rotate(${s.r}rad)`}
 function addSticker(k){const tx=k.startsWith('tx:'),d=SDEF[k]||{s:tx?.62:.2,y:tx?.86:.5},n=B.stickers.length,short=Math.min(B.W,B.H)/B.W;
@@ -691,14 +707,14 @@ async function fromFile(f){if(!B)return;const me=B;try{const im=await loadImg(f)
 async function bake(){const W=B.W,H=B.H,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.drawImage($('#still'),0,0,W,H);applyF(x,W,H,FILTERS[B.filter].ops);if(B.fx&&(B.face||B.live))drawFace(x,W,H,B.face||B.live,B.fx,B.faceT);
   try{await document.fonts.load('700 60px "Dancing Script"')}catch(e){}
-  FRAMES[B.frame].draw(x,W,H,{caption:caption()});
+  FRAMES[B.frame].draw(x,W,H,{side:B.mode==='studio'?'L':'R',caption:caption()});
   for(const s of B.stickers){try{const im=await stkImage(s.k),w=s.s*W,h=w*im.naturalHeight/im.naturalWidth;x.save();x.translate(s.x*W,s.y*H);x.rotate(s.r);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}catch(e){}}
   return new Promise(r=>c.toBlob(r,'image/jpeg',.86))}
 async function nextEmpty(from){for(let i=from;i<12;i++){const d=await DB.get('draft:'+i);if(!d||!d.blob)return i}return-1}
 async function keepShot(btn){if(!B||B.busy)return;B.busy=true;btn.disabled=true;const me=B,day=B.day;let blob=null;try{blob=await bake()}catch(e){}
   if(!blob){me.busy=false;btn.disabled=false;toast(t('badFile'));return}
   persist();
-  if(me.mode==='studio'){const prev=await DB.get('draft:'+day)||{},p=pend[day];await DB.set('draft:'+day,{...prev,...(p?{msg:p.msg,gift:giftOf(p)?p.gift:null}:{}),blob});toast(`Jour ${day+1} enregistré`);
+  if(me.mode==='studio'){const prev=await DB.get('draft:'+day)||{},p=pend[day];await DB.set('draft:'+day,{...prev,...(p?{msg:p.msg,gift:giftOf(p)?p.gift:null}:{}),blob,frame:me.frame});toast(`Jour ${day+1} enregistré`);
     if(me.chain&&B===me){const nx=await nextEmpty(day+1);if(nx>=0){closeSheet();openBooth({day:nx,mode:'studio',chain:true});renderStudio();return}}
     closeSheet();renderStudio()}
   else{await DB.set(RK(day),blob);await DB.set(OK(day),true);await DB.set(UQ(day),true);closeSheet();toast(t('saved'));await refreshCal();openDay(day);tryUploads()}}
@@ -760,7 +776,7 @@ async function openDay(i){const h=await hisPhotoURL(i),m=await hisMsg(i),rb=awai
   if(m)$('#msg').textContent=m;
   if(g)fillGift(g,i,rev);
   $('#sheetIn .acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,name=`christmas-day-${i+1}.jpg`;
-    if(a==='turn'||a==='redo')openBooth({day:i,mode:'her'});else if(a==='send')shareOrSave(rb,name);else if(a==='dl'){download(rb,name);toast(t('dlOk'))}}}
+    if(a==='turn'||a==='redo')hisFrame(i).then(f=>openBooth({day:i,mode:'her',frame:f}));else if(a==='send')shareOrSave(rb,name);else if(a==='dl'){download(rb,name);toast(t('dlOk'))}}}
 
 /* ---------- scratch card ---------- */
 const star6=(cx,cy,r)=>{let p='';for(let k=0;k<12;k++){const a=Math.PI/6*k-Math.PI/2,q=k%2?r*.45:r;p+=`${(cx+Math.cos(a)*q).toFixed(1)},${(cy+Math.sin(a)*q).toFixed(1)} `}return`<polygon points="${p}"/>`};
@@ -858,6 +874,7 @@ $('#exp').onclick=async()=>{const b=$('#exp');b.disabled=true;
   try{const n=await DB.get('names')||{},days=[];let c=0;
     for(let i=0;i<12;i++){const d={...(await DB.get('draft:'+i)||{}),...(pend[i]||{})},g=giftOf(d);if(!d.blob&&!d.msg&&!g){days.push(null);continue}const e={p:'',m:'',g:''};
       if(d.blob){e.p=toB64(scr(new Uint8Array(await d.blob.arrayBuffer()),seedOf(i,0)));c++}
+      if(d.blob&&d.frame!=null&&FRAMES[d.frame]&&FRAMES[d.frame].duo)e.f=d.frame;
       if(d.msg)e.m=toB64(scr(new TextEncoder().encode(d.msg),seedOf(i,77)));
       if(g)e.g=toB64(scr(new TextEncoder().encode(JSON.stringify({title:g.title||'',code:g.code||'',text:g.text||'',link:g.link||''})),seedOf(i,99)));
       days.push(e)}
