@@ -217,8 +217,8 @@ textarea{width:100%;resize:vertical;min-height:62px;line-height:1.4}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.go{animation:fl .55s ease-out}
 @keyframes fl{0%{opacity:.95}100%{opacity:0}}
 .cam-msg{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);margin:0;text-align:center;color:var(--ink);font-size:15px;pointer-events:none}
-.tabs{display:flex;gap:4px;background:#efe5d2;padding:4px;border-radius:999px}
-.tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px;color:var(--dark)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:#efe5d2;padding:4px;border-radius:22px}
+.tabs button{flex:1 1 auto;white-space:nowrap;padding:0 12px;min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px;color:var(--dark)}
 .tabs button[aria-pressed=true]{background:#8a0f1f;color:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}
 @media(min-width:860px){.chips{flex-wrap:wrap;overflow:visible}}
@@ -509,7 +509,8 @@ const stkImage=k=>imgCache[k]||(imgCache[k]=new Promise((res,rej)=>{const im=new
 
 /* ---------- face filters (MediaPipe face landmarks, runs in the browser) ---------- */
 const MP_BASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3',MP_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-const FX=[{en:'None',vi:'Không',fr:'Aucun'},{en:'Santa hat',vi:'Mũ Noel',fr:'Bonnet'},{en:'Reindeer',vi:'Tuần lộc',fr:'Renne'},{en:'Holly crown',vi:'Vương miện lá',fr:'Couronne de houx'},{en:'Star glasses',vi:'Kính ngôi sao',fr:'Lunettes étoiles'},{en:'Snow & blush',vi:'Tuyết & má hồng',fr:'Neige et joues roses'},{en:'Elf',vi:'Chú lùn',fr:'Lutin'},{en:'Earmuffs',vi:'Bịt tai lông',fr:'Cache-oreilles'},{en:'Star tiara',vi:'Vương miện sao',fr:'Diadème étoilé'},{en:'Mistletoe',vi:'Tầm gửi',fr:'Gui'},{en:'Heart glasses',vi:'Kính trái tim',fr:'Lunettes cœur'}];
+const FX=[{en:'None',vi:'Không',fr:'Aucun'},{en:'Santa hat',vi:'Mũ Noel',fr:'Bonnet'},{en:'Reindeer',vi:'Tuần lộc',fr:'Renne'},{en:'Holly crown',vi:'Vương miện lá',fr:'Couronne de houx'},{en:'Star glasses',vi:'Kính ngôi sao',fr:'Lunettes étoiles'},{en:'Snow & blush',vi:'Tuyết & má hồng',fr:'Neige et joues roses'},{en:'Elf',vi:'Chú lùn',fr:'Lutin'},{en:'Star tiara',vi:'Vương miện sao',fr:'Diadème étoilé'},{en:'Mistletoe',vi:'Tầm gửi',fr:'Gui'},{en:'Heart glasses',vi:'Kính trái tim',fr:'Lunettes cœur'}];
+FX.forEach((f,i)=>f.id=i<7?i:i+1); // filter 7 (earmuffs) was removed
 const FIMG={};['hat','antlers','nose','holly','elfhat','elfear','mistle'].forEach(k=>{const im=new Image();im.src=stkSrc(k);FIMG[k]=im});
 let faceP=null,lastTs=0;const tsNext=()=>{const n=performance.now();lastTs=n>lastTs?n:lastTs+1;return lastTs};
 function loadFace(){if(window.__faceMock)return Promise.resolve(window.__faceMock);
@@ -569,7 +570,10 @@ function detectStill(){const me=B;if(!me||!me.fl)return;let faces=null;try{const
 /* ---------- new background behind the person (MediaPipe selfie segmentation) ---------- */
 const BGS=[{src:'backgrounds/fond-sapins.jpg',en:'Fir trees',vi:'Rừng thông',fr:'Sapins'},{src:'backgrounds/fond-dore.jpg',en:'Golden',vi:'Ánh vàng',fr:'Doré'},
   {src:'backgrounds/fond-rouge.jpg',en:'Red snow',vi:'Tuyết đỏ',fr:'Rouge neige'},{src:'backgrounds/fond-branches.jpg',en:'Pine branch',vi:'Cành thông',fr:'Branche de pin'},
-  {src:'backgrounds/fond-sucres-orge.jpg',en:'Candy canes',vi:'Kẹo gậy',fr:'Sucres d’orge'},{src:'backgrounds/fond-rose.jpg',en:'Pink',vi:'Hồng',fr:'Rose'}];
+  {src:'backgrounds/fond-sucres-orge.jpg',en:'Candy canes',vi:'Kẹo gậy',fr:'Sucres d’orge'},{src:'backgrounds/fond-rose.jpg',en:'Pink',vi:'Hồng',fr:'Rose'},
+  {src:'backgrounds/fond-houx.jpg',en:'Holly',vi:'Lá nhựa ruồi',fr:'Houx'},{src:'backgrounds/fond-pull.jpg',en:'Christmas sweater',vi:'Áo len Noel',fr:'Pull de Noël'},
+  {src:'backgrounds/fond-pull-vert.jpg',en:'Green sweater',vi:'Áo len xanh',fr:'Pull vert'},{src:'backgrounds/fond-noeuds.jpg',en:'Bows',vi:'Nơ',fr:'Nœuds'},
+  {src:'backgrounds/fond-rubans.jpg',en:'Ribbons',vi:'Ruy băng',fr:'Rubans'}];
 const SEG_MODEL='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
 let segP=null;
 function loadSeg(){if(window.__segMock)return Promise.resolve(window.__segMock);
@@ -625,12 +629,12 @@ function openBooth(o){
     for(const k in txtCache){delete txtCache[k];delete imgCache[k]}if(B){renderChips();renderStk();drawOverlay()}}).catch(()=>{})}catch(e){}
   if(!o.noCam)startCam();else renderBar()}
 function boothTitle(){const d=dayDate(B.day);$('#bTitle').textContent=B.mode==='studio'?`Jour ${B.day+1} · ${fmtFr(d)}`:`${t('day',{n:B.day+1})} · ${t('yourTurn')}`;$('#bFmt').textContent=t('fmt',{f:fmtName(B.day)})}
-function renderTabs(){$('#tabs').innerHTML=[['x','faceTab'],['bg','bgTab'],['s','stickers'],['fr','frames'],['f','filters']].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${B.tab===k}">${esc(t(l))}</button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=[['x','faceTab'],...(B.still?[['bg','bgTab']]:[]),['s','stickers'],['fr','frames'],['f','filters']].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${B.tab===k}">${esc(t(l))}</button>`).join('')}
 function stickerKinds(){return[...SK,...(B.mode==='studio'?TX_HIS:TX_HER).map(s=>'tx:'+s)]}
 function renderChips(){const c=$('#chips'),L=UI();if(!c)return;
   if(B.tab==='f')c.innerHTML=FILTERS.map((f,i)=>`<button type="button" class="chip" data-f="${i}" aria-pressed="${B.filter===i}">${esc(f[L]||f.en)}</button>`).join('');
   else if(B.tab==='bg')c.innerHTML=B.still?[`<button type="button" class="chip" data-bg="0" aria-pressed="${B.bg===0}">${esc(t('bgNone'))}</button>`].concat(BGS.map((g,i)=>`<button type="button" class="sk bgk" data-bg="${i+1}" aria-pressed="${B.bg===i+1}" aria-label="${esc(g[L]||g.en)}"><img src="${esc(g.src)}" alt=""></button>`)).join(''):`<p class="hint">${esc(t('bgFirst'))}</p>`;
-  else if(B.tab==='x')c.innerHTML=FX.map((f,i)=>`<button type="button" class="chip" data-x="${i}" aria-pressed="${B.fx===i}">${esc(f[L]||f.en)}</button>`).join('');
+  else if(B.tab==='x')c.innerHTML=FX.map(f=>`<button type="button" class="chip" data-x="${f.id}" aria-pressed="${B.fx===f.id}">${esc(f[L]||f.en)}</button>`).join('');
   else if(B.tab==='fr')c.innerHTML=FRAMES.map((f,i)=>`<button type="button" class="chip" data-fr="${i}" aria-pressed="${B.frame===i}">${esc(f[L]||f.en)}</button>`).join('');
   else c.innerHTML=stickerKinds().map(k=>`<button type="button" class="sk${k.startsWith('tx:')?' tx':''}" data-k="${esc(k)}" aria-label="${esc(k.replace('tx:',''))}"><img src="${esc(stkSrc(k))}" alt=""></button>`).join('')}
 function applyLook(){const f=cssF(FILTERS[B.filter].ops);$('#vid').style.filter=f;$('#still').style.filter=f;drawOverlay()}
@@ -676,7 +680,7 @@ async function startCam(){if(!B)return;stopCam();B.camOk=false;B.camTried=true;c
     try{const ds=await navigator.mediaDevices.enumerateDevices();me.multi=ds.filter(d=>d.kind==='videoinput').length>1}catch(e){}
     renderBar()}catch(e){if(B===me)camFail()}}
 function camFail(){if(!B)return;B.camOk=false;const m=$('#camMsg');if(m)m.textContent=t('camNo');renderBar()}
-function setStill(v){B.still=v;B.bg=0;B.mask=null;B.raw=null;if(v){const c=$('#still'),r=document.createElement('canvas');r.width=c.width;r.height=c.height;r.getContext('2d').drawImage(c,0,0);B.raw=r}if(B.tab==='bg')renderChips();$('#still').hidden=!v;$('#vid').hidden=v;$('#camMsg').hidden=v;renderBar();if(v){B.face=B.fx&&B.live&&B.live.length?B.live:null;B.faceT=performance.now();drawFaceOverlay(B.face);if(B.fx)ensureFace()}else{B.face=null;drawFaceOverlay(null);if(B.fx)ensureFace()}}
+function setStill(v){B.still=v;B.bg=0;B.mask=null;B.raw=null;if(v){const c=$('#still'),r=document.createElement('canvas');r.width=c.width;r.height=c.height;r.getContext('2d').drawImage(c,0,0);B.raw=r}if(!v&&B.tab==='bg')B.tab='x';if($('#tabs'))renderTabs();renderChips();$('#still').hidden=!v;$('#vid').hidden=v;$('#camMsg').hidden=v;renderBar();if(v){B.face=B.fx&&B.live&&B.live.length?B.live:null;B.faceT=performance.now();drawFaceOverlay(B.face);if(B.fx)ensureFace()}else{B.face=null;drawFaceOverlay(null);if(B.fx)ensureFace()}}
 async function shoot(){if(!B||B.busy)return;if(!B.camOk){$('#file').click();return}B.busy=true;const me=B,c=$('#cnt');
   for(const n of[3,2,1]){if(B!==me)return;c.hidden=false;c.textContent=n;await sleep(reduced?350:800)}
   if(B!==me)return;c.hidden=true;const v=$('#vid'),vw=v.videoWidth,vh=v.videoHeight;
