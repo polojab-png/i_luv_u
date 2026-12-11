@@ -182,7 +182,8 @@ textarea{width:100%;resize:vertical;min-height:62px;line-height:1.4}
 .msg{max-width:560px;margin:18px auto 0;background:#f3e8d4;color:var(--dark);padding:14px 20px;border-radius:12px;font:700 25px/1.35 "Dancing Script",cursive;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
 .acts{margin-top:22px}
 .gift-sec{margin:18px auto 6px;text-align:center}
-.gift-hint{margin:0 0 4px;font:italic 400 clamp(19px,4.6vw,22px)/1.35 "Playfair Display",Georgia,serif;color:#8a0f1f;text-wrap:balance}
+.gift-hint{margin:4px auto 6px;max-width:22ch;font:700 clamp(28px,7.4vw,36px)/1.2 "Dancing Script",cursive;color:#a3132a;text-wrap:balance;animation:ghint 2.6s ease-in-out infinite}
+@keyframes ghint{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .gift{position:relative;display:flex;flex-direction:column;align-items:center}
 .gbox{position:relative;width:170px;height:176px;margin:10px auto 6px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
 .gbox:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:8px}
@@ -306,7 +307,7 @@ send:'Send it to me',dl:'Download',saved:'Saved! I can’t wait to see it',sentO
 storeNote:'Your photos stay in this browser, so open the calendar on the same phone each day.',
 posterT:'Our poster',posterS:'Every drawer adds two photos, yours and {from}’s, side by side in the same box. It will be complete on December 24.',posterDl:'Download our calendar',print:'Print',
 posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',dlIn:'Download our calendar · available in {t}',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
-scratchHint:'I hid a surprise for you! Tap the gift to open it',forYou:'For you, my love',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
+scratchHint:'I hid a surprise for you! Tap the gift to open it',forYou:'For you ❤️',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
 giftWaiting:'I left you a surprise in drawer {n}',backupNote:'A copy of each photo you keep comes to me too.'},
 vi:{title:'12 ngày photobooth và nhiều hơn nữa',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
 introLine:'Hộp mù',introFor:'cho {to}',introYou:'cho em',swipe:'Vuốt lên để mở',
@@ -319,7 +320,7 @@ send:'Gửi cho anh',dl:'Tải về',saved:'Lưu rồi nè, anh mong được xe
 storeNote:'Ảnh của em được lưu trên trình duyệt này, nên mỗi ngày em mở lịch trên cùng một điện thoại nhé.',
 posterT:'Poster của chúng mình',posterS:'Mỗi ngăn kéo thêm hai tấm ảnh, của em và của {from}, đặt cạnh nhau. Poster sẽ hoàn thành vào ngày 24/12.',posterDl:'Tải lịch của chúng mình',print:'In',
 posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',dlIn:'Tải lịch · mở sau {t}',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
-scratchHint:'Anh giấu một bất ngờ cho em nè! Chạm vào hộp quà để mở nhé',forYou:'Tặng em yêu',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
+scratchHint:'Anh giấu một bất ngờ cho em nè! Chạm vào hộp quà để mở nhé',forYou:'Tặng em ❤️',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
 giftWaiting:'Anh để một bất ngờ cho em ở ngăn {n} đó',backupNote:'Mỗi tấm em giữ cũng được gửi một bản cho anh.'},
 fr:{day:'Jour {n}',shoot:'Prendre la photo',retake:'Refaire',keep:'Garder',flip:'Changer de caméra',pick:'Importer une photo',useCam:'Utiliser la caméra',filters:'Filtre',frames:'Cadre',stickers:'Stickers',fmt:'Format : {f}',
 hint:'Touche un sticker pour l’ajouter, glisse-le pour le placer, et utilise la poignée ronde (ou deux doigts, ou la molette) pour l’agrandir et le tourner.',
