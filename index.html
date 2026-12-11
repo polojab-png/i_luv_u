@@ -145,15 +145,28 @@ textarea{width:100%;resize:vertical;min-height:62px;line-height:1.4}
 .slot .row{gap:6px}.slot .btn.sm{padding:8px 12px}
 .gift-ed,.bk{background:rgba(0,0,0,.18);border-radius:10px;padding:8px 10px}.gift-ed summary,.bk summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold2);min-height:28px}
 .ge{display:grid;gap:8px;margin-top:8px}.ge input,.ge textarea{width:100%;font-size:15px;min-height:40px}
+.plan{max-width:820px}.plan-t{display:grid;gap:6px}
+.plan-h,.plan-r{display:grid;grid-template-columns:86px minmax(0,1fr) 140px 58px 78px;gap:8px;align-items:center}
+.plan-h{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}.plan-h span:nth-child(n+4){text-align:center}
+.plan-r{background:rgba(0,0,0,.16);border-radius:8px;padding:6px 8px}.plan-r b{font:500 17px "Playfair Display",Georgia,serif}.plan-r b small{display:block;font:400 12px "Be Vietnam Pro",sans-serif;color:var(--ink2)}
+.plan-r input[type=text],.plan-r input[type=date],.plan-n textarea{width:100%;background:rgba(0,0,0,.22);border:1px solid rgba(248,239,224,.18);border-radius:6px;padding:7px 9px;color:var(--ink);color-scheme:dark}
+.plan-r input[type=checkbox]{justify-self:center;width:20px;height:20px;accent-color:var(--gold)}
+.plan-r .in-case{text-align:center;font-size:13px;color:var(--ink2)}.plan-r .in-case.ok{color:var(--gold2);font-weight:600}
+.plan-r.late{box-shadow:inset 3px 0 0 #ff7a7a}.plan-r.late input[type=date]{border-color:#ff7a7a}.plan-r.done{opacity:.62}
+.plan-n{display:grid;gap:4px;margin-top:10px;font-size:13px;color:var(--ink2)}
+@media(max-width:640px){.plan-h{display:none}.plan-r{grid-template-columns:70px minmax(0,1fr) 34px;grid-template-areas:"d i b" "d w c"}.plan-r b{grid-area:d}.plan-r .pi{grid-area:i}.plan-r .pw{grid-area:w}.plan-r .pb{grid-area:b}.plan-r .in-case{grid-area:c;font-size:11px}}
 .bk{max-width:820px;margin:0 0 16px;padding:12px 14px}.bk p{color:var(--ink2);font-size:14px;margin:10px 0 12px;max-width:70ch}
 .howto{background:var(--cream);color:var(--dark);border-radius:14px;padding:clamp(18px,3vw,30px);margin:34px 0 70px;max-width:820px}
 .howto h2{font-size:26px;margin-bottom:10px}.howto ol{padding-left:22px;margin:0 0 12px}.howto li{margin-bottom:8px}.howto code{background:#e2d3b2;padding:1px 6px;border-radius:5px;font-size:14px}.howto p{margin:0}
 </style>
 <main id="studio" hidden>
-  <header class="wrap top"><div><h1>Studio de préparation</h1><p class="sub">Prends ou importe tes 12 photos d’un coup, ajoute un petit mot si tu veux, puis génère <b>donnees.js</b>. Chaque case a son format (carré, panoramique, bande photomaton, portrait) : la photo prend la forme du tiroir. Tu peux aussi glisser une surprise (carte à gratter) dans n’importe quelle case, maintenant ou plus tard : elle apparaît une fois qu’elle a pris sa photo du jour. Tout reste sur cet ordinateur jusque-là ; elle ne pourra ouvrir qu’une case par jour, du 13 au 24 décembre.</p></div></header>
+  <header class="wrap top"><div><h1>Studio de préparation</h1><p class="sub">Prends ou importe tes 12 photos d’un coup, ajoute un petit mot si tu veux, puis génère <b>donnees.js</b>. Chaque case a son format (carré, panoramique, bande photomaton, portrait) : la photo prend la forme du tiroir. Tu peux aussi glisser une surprise (cadeau à ouvrir) dans n’importe quelle case, maintenant ou plus tard : elle apparaît une fois qu’elle a pris sa photo du jour. Tout reste sur cet ordinateur jusque-là ; elle ne pourra ouvrir qu’une case par jour, du 13 au 24 décembre.</p></div></header>
   <section class="wrap">
     <div class="names"><label>Ton prénom<input id="nFrom" autocomplete="off"></label><label>Son prénom<input id="nTo" autocomplete="off"></label></div>
     <details class="bk"><summary>Sauvegarde automatique de ses photos (optionnel)</summary><p>Sans ça, ses photos restent seulement dans son navigateur et tu ne les reçois pas. Pour recevoir une copie automatique de chaque photo qu’elle garde : crée un compte gratuit sur cloudinary.com, puis <i>Settings → Upload → Add upload preset</i>, en mode <b>Unsigned</b>. Colle ici ton <i>Cloud name</i> (affiché sur le tableau de bord) et le nom du preset, puis régénère donnees.js. Ses photos arriveront dans la <i>Media Library</i>. Le site la prévient qu’une copie t’est envoyée.</p><div class="names"><label>Cloud name<input id="bkCloud" autocomplete="off" spellcheck="false"></label><label>Upload preset (unsigned)<input id="bkPreset" autocomplete="off" spellcheck="false"></label></div></details>
+    <details class="bk plan" open><summary>Mon planning cadeaux · rien que pour moi</summary><p>Juste un pense-bête : ce qui est écrit ici reste sur cet ordinateur et n’est jamais mis dans donnees.js, elle ne le verra pas. « Dans la case » se coche tout seul quand la surprise du jour est remplie plus bas.</p>
+      <div class="plan-t"><div class="plan-h"><span>Case</span><span>Idée de cadeau</span><span>Acheter avant le</span><span>Acheté</span><span>Dans la case</span></div><div id="planRows"></div></div>
+      <label class="plan-n">Notes<textarea id="planNotes" rows="3" maxlength="3000" placeholder="Liens, prix, où l’acheter à Đà Nẵng…"></textarea></label></details>
     <div class="row"><button id="chain" class="btn" type="button">Enchaîner les photos manquantes</button><a class="btn ghost" href="#apercu">Voir l’aperçu</a><button id="exp" class="btn gold" type="button">Générer donnees.js</button><button id="recover" class="btn ghost" type="button" hidden></button><span id="prog" class="prog"></span></div>
     <div id="slots" class="slots"></div>
     <div class="howto"><h2>Mettre le calendrier en ligne</h2><ol>
@@ -856,10 +869,24 @@ document.addEventListener('visibilitychange',()=>{snowSync();if(document.visibil
 /* ---------- his studio ---------- */
 let sURLs=[],nT,expArm=0,recArm=0,pend={};const pendT={};
 const giftOf=d=>d&&d.gift&&(d.gift.title||d.gift.code||d.gift.text||d.gift.link)?d.gift:null;
+/* ---------- studio-only gift planning (never exported) ---------- */
+let PLAN=null,planT=0;const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+async function renderPlan(drafts){if(!PLAN)PLAN=await DB.get('plan')||{rows:[],notes:''};const box=$('#planRows');if(!box)return;
+  const today=new Date();today.setHours(0,0,0,0);
+  if(!box.children.length){box.innerHTML=Array.from({length:12},(_,i)=>{const d=dayDate(i);return`<div class="plan-r" data-i="${i}"><b>Jour ${i+1}<small>${d.getDate()} ${MOIS[d.getMonth()]}</small></b><input class="pi" type="text" maxlength="200" placeholder="Idée…" aria-label="Idée de cadeau, jour ${i+1}"><input class="pw" type="date" aria-label="Acheter avant le, jour ${i+1}"><input class="pb" type="checkbox" aria-label="Acheté, jour ${i+1}"><span class="in-case"></span></div>`}).join('');
+    box.querySelectorAll('.plan-r').forEach(r=>{const p=PLAN.rows[+r.dataset.i]||{};r.querySelector('.pi').value=p.idea||'';r.querySelector('.pw').value=p.buy||'';r.querySelector('.pb').checked=!!p.bought});$('#planNotes').value=PLAN.notes||''}
+  box.querySelectorAll('.plan-r').forEach(r=>{const i=+r.dataset.i,p=PLAN.rows[i]||{},inCase=!!giftOf(drafts[i]),ic=r.querySelector('.in-case');
+    ic.textContent=inCase?'✓ ajouté':(p.idea?'à ajouter':'—');ic.classList.toggle('ok',inCase);
+    const late=!!(p.buy&&!p.bought&&new Date(p.buy+'T00:00')<today);r.classList.toggle('late',late);r.classList.toggle('done',!!(p.bought&&inCase))})}
+async function refreshPlan(){const drafts=[];for(let i=0;i<12;i++)drafts.push({...(await DB.get('draft:'+i)||{}),...(pend[i]||{})});renderPlan(drafts)}
+function savePlan(){$('#planRows').querySelectorAll('.plan-r').forEach(r=>{PLAN.rows[+r.dataset.i]={idea:r.querySelector('.pi').value.trim(),buy:r.querySelector('.pw').value,bought:r.querySelector('.pb').checked}});
+  PLAN.notes=$('#planNotes').value;clearTimeout(planT);planT=setTimeout(async()=>{await DB.set('plan',PLAN);refreshPlan()},300)}
+$('#studio').addEventListener('input',e=>{if(e.target.closest('.plan'))savePlan()});$('#studio').addEventListener('change',e=>{if(e.target.closest('.plan'))savePlan()});
 async function renderStudio(){const n=await DB.get('names')||{};CFG={from:(n.from??'Paul')||'Paul',to:n.to??'Ngọc'};
   const setv=(id,v)=>{const el=$('#'+id);if(document.activeElement!==el)el.value=v};setv('nFrom',n.from??'Paul');setv('nTo',n.to??'Ngọc');setv('bkCloud',n.cloud||'');setv('bkPreset',n.preset||'');
   sURLs.forEach(u=>URL.revokeObjectURL(u));sURLs=[];const drafts=[];let c=0;
   for(let i=0;i<12;i++){const d={...(await DB.get('draft:'+i)||{}),...(pend[i]||{})};drafts.push(d);if(d.blob)c++}
+  renderPlan(drafts);
   $('#slots').innerHTML=drafts.map((d,i)=>{let u='';if(d.blob){u=URL.createObjectURL(d.blob);sURLs.push(u)}const[W,H]=FMTS[fmtOf(i)],sc=86/Math.max(W,H),gf=giftOf(d);
     return`<div class="slot" data-i="${i}"><div class="slot-h"><b>Jour ${i+1}</b><span>${esc(fmtFr(dayDate(i)))}<br>${esc(FMTN[fmtOf(i)].fr)}</span></div><div class="slot-ph">${u?`<img src="${u}" alt="Photo du jour ${i+1}">`:`<i style="width:${W*sc}%;height:${H*sc}%">Pas encore de photo</i>`}</div>
       <textarea class="msgta" rows="2" maxlength="300" placeholder="Petit mot (optionnel)" aria-label="Petit mot du jour ${i+1}"></textarea>
@@ -876,7 +903,7 @@ $('#slots').addEventListener('click',async e=>{const b=e.target.closest('[data-a
     else{b.dataset.sure='1';b.textContent='Sûr ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Retirer'}},3000)}}});
 $('#slots').addEventListener('input',e=>{const sl=e.target.closest('.slot');if(!sl)return;const i=+sl.dataset.i,gift={};sl.querySelectorAll('[data-g]').forEach(el=>gift[el.dataset.g]=el.value.trim());
   pend[i]={msg:sl.querySelector('.msgta').value,gift};const gs=sl.querySelector('.gs');if(gs)gs.textContent=giftOf({gift})?' · prête':'';
-  clearTimeout(pendT[i]);pendT[i]=setTimeout(async()=>{const p=pend[i];if(!p)return;const d=await DB.get('draft:'+i)||{};await DB.set('draft:'+i,{...d,msg:p.msg,gift:giftOf(p)?p.gift:null});if(pend[i]===p)delete pend[i]},350)});
+  clearTimeout(pendT[i]);pendT[i]=setTimeout(async()=>{const p=pend[i];if(!p)return;const d=await DB.get('draft:'+i)||{};await DB.set('draft:'+i,{...d,msg:p.msg,gift:giftOf(p)?p.gift:null});if(pend[i]===p)delete pend[i];refreshPlan()},350)});
 ['nFrom','nTo','bkCloud','bkPreset'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(nT);nT=setTimeout(()=>{const v={from:$('#nFrom').value.trim(),to:$('#nTo').value.trim(),cloud:$('#bkCloud').value.trim(),preset:$('#bkPreset').value.trim()};DB.set('names',v);CFG={from:v.from||'Paul',to:v.to}},300)}));
 $('#chain').onclick=async()=>{const nx=await nextEmpty(0);if(nx<0)toast('Les 12 photos sont prêtes');else openBooth({day:nx,mode:'studio',chain:true})};
 $('#exp').onclick=async()=>{const b=$('#exp');b.disabled=true;
