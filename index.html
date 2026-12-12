@@ -278,9 +278,9 @@ const START='2026-12-13'; // first drawer; 12 drawers from 13 to 24 December
 
 /* ---------- the box: shape and place of each drawer (grid units) ----------
    w,h: size; mc,mr: column/row on phones (4 columns); dc,dr: on wide screens (8 columns); c: champagne drawer */
-const DAYS=[ // w,h: drawer size in grid units (6 columns); c,r: column/row; f: format of EACH of the two photos; cr: white gift drawer (3, 6, 8, 10 and 24 Dec)
+const DAYS=[ // w,h: drawer size in grid units (6 columns); c,r: column/row; f: format of EACH of the two photos; cr: white gift drawer (3, 5, 8, 10 and 12)
   {w:2,h:1,c:3,r:3,f:'sq',cr:0},{w:4,h:2,c:1,r:6,f:'sq',cr:0},{w:3,h:2,c:1,r:1,f:'port',cr:1},{w:3,h:2,c:4,r:8,f:'port',cr:0},
-  {w:2,h:2,c:1,r:4,f:'tall',cr:0},{w:2,h:1,c:1,r:3,f:'sq',cr:1},{w:4,h:2,c:3,r:4,f:'sq',cr:0},{w:3,h:2,c:1,r:8,f:'port',cr:1},
+  {w:2,h:2,c:1,r:4,f:'tall',cr:1},{w:2,h:1,c:1,r:3,f:'sq',cr:0},{w:4,h:2,c:3,r:4,f:'sq',cr:0},{w:3,h:2,c:1,r:8,f:'port',cr:1},
   {w:3,h:2,c:4,r:1,f:'port',cr:0},{w:2,h:1,c:5,r:3,f:'sq',cr:1},{w:2,h:2,c:5,r:6,f:'tall',cr:0},{w:6,h:4,c:1,r:10,f:'port',cr:1}];
 const FMTS={sq:[1200,1200],tall:[800,1600],port:[1050,1400]};
 const fmtOf=i=>DAYS[i].f;
