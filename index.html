@@ -136,7 +136,6 @@ label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--ink2)}
 input,textarea{font-size:16px;color:var(--dark);background:var(--cream);border:0;border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{width:100%;resize:vertical;min-height:62px;line-height:1.4}
 .prog{font-weight:600;color:var(--gold2)}
-.chip.hrk{display:inline-flex;align-items:center;gap:7px}.chip.hrk i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.4);flex:none}
 .gh{max-width:820px}.gh ol{margin:6px 0 10px;padding-left:20px;line-height:1.6}.gh a{color:var(--gold2)}.gh-f{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:8px 0}.gh-f label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}@media(max-width:640px){.gh-f{grid-template-columns:1fr}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
 .slot{background:rgba(0,0,0,.2);border-radius:14px;padding:12px;display:grid;gap:10px}
@@ -331,7 +330,7 @@ camNo:'Your camera isn’t available here. Choose a photo, or take one with your
 send:'Send it to me',dl:'Download',saved:'Saved! I can’t wait to see it',sentOk:'Shared',dlOk:'Downloaded',
 storeNote:'Your photos stay in this browser, so open the calendar on the same phone each day.',
 posterT:'Our poster',posterS:'Every drawer adds two photos, yours and {from}’s, side by side in the same box. It will be complete on December 24.',posterDl:'Download our calendar',print:'Print',
-posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',dlIn:'Download our calendar · available in {t}',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',hairTab:'Hair',hairNone:'Natural',hairFirst:'Take your photo first, then pick a hair colour here.',hairLoad:'Finding your hair…',hairFail:'The hair colour couldn’t be changed on this photo.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
+posterTitle:'Christmas 2026',posterFoot:'Merry Christmas',dDH:'{d}d {h}h',dHM:'{h}h {m}min',dM:'{m} min',close:'Close',del:'Remove',dlIn:'Download our calendar · available in {t}',faceTab:'Face',duoLocked:'{from} picked this duo frame: your photo completes his.',bgTab:'Background',bgNone:'Original',bgFirst:'Take your photo first, then pick a new background here.',bgLoad:'Cutting you out…',bgFail:'The background couldn’t be changed on this photo.',faceLoad:'Loading face filters…',faceFail:'Face filters couldn’t load. Stickers still work.',noFace:'Look at the camera',
 scratchHint:'I hid a surprise for you! Tap the gift to open it',forYou:'For you ❤️',scratchHere:'Scratch here',cardL1:'SCRATCH',cardL2:'CARD',giftDefault:'A surprise for you',openGift:'Open your gift',copyCode:'Copy the code',copied:'Copied',
 giftWaiting:'I left you a surprise in drawer {n}',backupNote:'A copy of each photo you keep comes to me too.'},
 vi:{title:'12 ngày photobooth và nhiều hơn nữa',sub:'Sau mỗi ngăn kéo là một tấm ảnh anh chụp cho em. Mở ngăn hôm nay rồi chụp lại cho anh một tấm nhé: hai tấm ảnh của mình sẽ nằm cạnh nhau.',other:'English',
@@ -344,12 +343,12 @@ camNo:'Camera chưa mở được. Em chọn ảnh có sẵn hoặc chụp bằn
 send:'Gửi cho anh',dl:'Tải về',saved:'Lưu rồi nè, anh mong được xem lắm',sentOk:'Đã chia sẻ',dlOk:'Đã tải về',
 storeNote:'Ảnh của em được lưu trên trình duyệt này, nên mỗi ngày em mở lịch trên cùng một điện thoại nhé.',
 posterT:'Poster của chúng mình',posterS:'Mỗi ngăn kéo thêm hai tấm ảnh, của em và của {from}, đặt cạnh nhau. Poster sẽ hoàn thành vào ngày 24/12.',posterDl:'Tải lịch của chúng mình',print:'In',
-posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',dlIn:'Tải lịch · mở sau {t}',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',hairTab:'Màu tóc',hairNone:'Tự nhiên',hairFirst:'Em chụp ảnh trước, rồi chọn màu tóc ở đây nhé.',hairLoad:'Đang tìm tóc của em…',hairFail:'Không đổi được màu tóc cho ảnh này.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
+posterTitle:'Giáng sinh 2026',posterFoot:'Merry Christmas',dDH:'{d} ngày {h} giờ',dHM:'{h} giờ {m} phút',dM:'{m} phút',close:'Đóng',del:'Xoá',dlIn:'Tải lịch · mở sau {t}',faceTab:'Khuôn mặt',duoLocked:'Anh đã chọn khung đôi này: ảnh của em sẽ ghép với ảnh của anh.',bgTab:'Phông nền',bgNone:'Ảnh gốc',bgFirst:'Em chụp ảnh trước, rồi chọn phông nền mới ở đây nhé.',bgLoad:'Đang tách nền…',bgFail:'Không đổi được phông nền cho ảnh này.',faceLoad:'Đang tải bộ lọc khuôn mặt…',faceFail:'Không tải được bộ lọc khuôn mặt. Nhãn dán vẫn dùng được.',noFace:'Nhìn vào camera nhé',
 scratchHint:'Anh giấu một bất ngờ cho em nè! Chạm vào hộp quà để mở nhé',forYou:'Tặng em ❤️',scratchHere:'Cào ở đây',cardL1:'THẺ CÀO',cardL2:'BẤT NGỜ',giftDefault:'Quà bất ngờ cho em',openGift:'Mở quà',copyCode:'Sao chép mã',copied:'Đã sao chép',
 giftWaiting:'Anh để một bất ngờ cho em ở ngăn {n} đó',backupNote:'Mỗi tấm em giữ cũng được gửi một bản cho anh.'},
 fr:{day:'Jour {n}',shoot:'Prendre la photo',retake:'Refaire',keep:'Garder',flip:'Changer de caméra',pick:'Importer une photo',useCam:'Utiliser la caméra',filters:'Filtre',frames:'Cadre',stickers:'Stickers',fmt:'Format : {f}',
 hint:'Touche un sticker pour l’ajouter, glisse-le pour le placer, et utilise la poignée ronde (ou deux doigts, ou la molette) pour l’agrandir et le tourner.',
-camNo:'Caméra indisponible. Tu peux importer une photo à la place.',camAsk:'Démarrage de la caméra…',badFile:'Impossible d’ouvrir cette photo. Essaie un JPG ou un PNG.',saved:'Enregistrée',close:'Fermer',del:'Supprimer',you:'Moi',faceTab:'Visage',hairTab:'Cheveux',hairNone:'Naturel',hairFirst:'Prends d’abord la photo, puis choisis une couleur de cheveux ici.',hairLoad:'Repérage des cheveux…',hairFail:'Impossible de changer la couleur des cheveux sur cette photo.',bgTab:'Fond',bgNone:'Original',bgFirst:'Prends d’abord la photo, puis choisis un nouveau fond ici.',bgLoad:'Détourage en cours…',bgFail:'Impossible de changer le fond de cette photo.',faceLoad:'Chargement des filtres visage…',faceFail:'Les filtres visage n’ont pas pu se charger. Les stickers marchent toujours.',noFace:'Regarde la caméra'}};
+camNo:'Caméra indisponible. Tu peux importer une photo à la place.',camAsk:'Démarrage de la caméra…',badFile:'Impossible d’ouvrir cette photo. Essaie un JPG ou un PNG.',saved:'Enregistrée',close:'Fermer',del:'Supprimer',you:'Moi',faceTab:'Visage',bgTab:'Fond',bgNone:'Original',bgFirst:'Prends d’abord la photo, puis choisis un nouveau fond ici.',bgLoad:'Détourage en cours…',bgFail:'Impossible de changer le fond de cette photo.',faceLoad:'Chargement des filtres visage…',faceFail:'Les filtres visage n’ont pas pu se charger. Les stickers marchent toujours.',noFace:'Regarde la caméra'}};
 const UI=()=>MODE==='studio'?'fr':LANG;
 const t=(k,v={})=>{const s=(T[UI()]||T.en)[k]??T.en[k]??k;return s.replace(/\{(\w+)\}/g,(_,n)=>v[n]??'')};
 const fmtName=i=>FMTN[fmtOf(i)][UI()]||FMTN[fmtOf(i)].en;
@@ -647,46 +646,14 @@ function personMask(seg,src){ // canvas whose alpha is 1 on the person, 0 on the
   for(let i=0;i<a.length;i++){let v=flip?1-a[i]:a[i];v=Math.min(1,Math.max(0,(v-.3)/.4));v=v*v*(3-2*v);d.data[i*4+3]=Math.round(v*255)}
   x.putImageData(d,0,0);try{ms.forEach(m=>m.close&&m.close());res.close&&res.close()}catch(e){}return c}
 const bgImg={};const loadBg=i=>bgImg[i]||(bgImg[i]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=BGS[i-1].src}));
-const HAIR_MODEL='https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/latest/hair_segmenter.tflite';
-const HAIRS=[{c:[236,72,153],l:.3,en:'Pink',vi:'Hồng',fr:'Rose'},{c:[200,24,40],l:.2,en:'Christmas red',vi:'Đỏ Noel',fr:'Rouge Noël'},{c:[190,92,40],l:.22,en:'Copper',vi:'Nâu đồng',fr:'Cuivré'},
-  {c:[250,236,205],l:.5,en:'Platinum',vi:'Bạch kim',fr:'Platine'},{c:[150,80,230],l:.28,en:'Purple',vi:'Tím',fr:'Violet'},{c:[50,120,255],l:.26,en:'Blue',vi:'Xanh dương',fr:'Bleu'},
-  {c:[30,160,90],l:.24,en:'Fir green',vi:'Xanh thông',fr:'Vert sapin'},{c:[255,150,190],l:.42,en:'Pastel pink',vi:'Hồng pastel',fr:'Rose pastel'}];
-let hairP=null;
-function loadHair(){if(window.__hairMock)return Promise.resolve(window.__hairMock);
-  if(!hairP){hairP=(async()=>{const m=await import(MP_BASE+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(MP_BASE+'/wasm');
-    const mk=d=>m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:HAIR_MODEL,delegate:d},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false});
-    try{return await mk('GPU')}catch(e){return await mk('CPU')}})();hairP.catch(()=>{hairP=null})}
-  return hairP}
-function hairMask(seg,src){ // Float32Array (src size) of hair confidence 0..1
-  const res=seg.segment(src),ms=res.confidenceMasks||[];if(!ms.length)throw new Error('no mask');
-  const m=ms[ms.length>1?1:0],mw=m.width,mh=m.height,a=m.getAsFloat32Array(),c=document.createElement('canvas');c.width=mw;c.height=mh;
-  const x=c.getContext('2d'),d=x.createImageData(mw,mh);let n=0;
-  for(let i=0;i<a.length;i++){let v=Math.min(1,Math.max(0,(a[i]-.35)/.4));v=v*v*(3-2*v);if(v>.5)n++;d.data[i*4+3]=Math.round(v*255)}
-  x.putImageData(d,0,0);try{ms.forEach(q=>q.close&&q.close());res.close&&res.close()}catch(e){}
-  if(n<a.length*.004)throw new Error('no hair');
-  const W=src.width,H=src.height,u=document.createElement('canvas');u.width=W;u.height=H;const ux=u.getContext('2d');ux.imageSmoothingQuality='high';try{ux.filter='blur('+Math.max(1,W/500)+'px)'}catch(e){}
-  ux.drawImage(c,0,0,W,H);const ud=ux.getImageData(0,0,W,H).data,out=new Float32Array(W*H);for(let i=0;i<out.length;i++)out[i]=ud[i*4+3]/255;return out}
-function tintHair(dst,src,mask,h){ // recolour hair keeping its shading
-  const W=src.width,H=src.height,sx=src.getContext('2d'),id=sx.getImageData(0,0,W,H),d=id.data,[r,g,b]=h.c,lift=h.l;
-  for(let i=0,p=0;i<mask.length;i++,p+=4){const m=mask[i];if(m<.01)continue;
-    const L=(.299*d[p]+.587*d[p+1]+.114*d[p+2])/255,Lp=lift+(1-lift)*Math.pow(L,.8),k=m*.88;
-    const f=v=>Lp<.5?v*2*Lp:v+(255-v)*(2*Lp-1);
-    d[p]+=(f(r)-d[p])*k;d[p+1]+=(f(g)-d[p+1])*k;d[p+2]+=(f(b)-d[p+2])*k}
-  dst.getContext('2d').putImageData(id,0,0)}
-async function recompose(me){ // raw photo → hair colour → new background, drawn on #still
-  const c=$('#still'),x=c.getContext('2d'),W=c.width,H=c.height;let base=me.raw;
-  if(me.hair){if(!me.hmask){toast(t('hairLoad'));const seg=await loadHair();if(B!==me)return;me.hmask=hairMask(seg,me.raw)}
-    if(B!==me)return;const hc=document.createElement('canvas');hc.width=W;hc.height=H;tintHair(hc,me.raw,me.hmask,HAIRS[me.hair-1]);base=hc}
-  if(me.bg){if(!me.mask){toast(t('bgLoad'));const seg=await loadSeg();if(B!==me)return;me.mask=personMask(seg,me.raw)}
-    const want=me.bg,im=await loadBg(want);if(B!==me||me.bg!==want)return;
-    const p=document.createElement('canvas');p.width=W;p.height=H;const px=p.getContext('2d');px.drawImage(base,0,0);px.globalCompositeOperation='destination-in';px.imageSmoothingQuality='high';
+async function setBg(i){const me=B;if(!me||!me.still||!me.raw)return;me.bg=i;renderChips();const c=$('#still'),x=c.getContext('2d'),W=c.width,H=c.height;
+  if(!i){x.drawImage(me.raw,0,0);return}
+  try{if(!me.mask){toast(t('bgLoad'));const seg=await loadSeg();if(B!==me)return;me.mask=personMask(seg,me.raw)}
+    const im=await loadBg(i);if(B!==me||me.bg!==i)return;
+    const p=document.createElement('canvas');p.width=W;p.height=H;const px=p.getContext('2d');px.drawImage(me.raw,0,0);px.globalCompositeOperation='destination-in';px.imageSmoothingQuality='high';
     try{px.filter='blur(1.5px)'}catch(e){}px.drawImage(me.mask,0,0,W,H);px.filter='none';
     x.globalCompositeOperation='source-over';coverDraw(x,im,im.naturalWidth,im.naturalHeight,0,0,W,H,false);x.drawImage(p,0,0)}
-  else{x.globalCompositeOperation='source-over';x.drawImage(base,0,0)}}
-async function setBg(i){const me=B;if(!me||!me.still||!me.raw)return;me.bg=i;renderChips();
-  try{await recompose(me)}catch(e){if(B===me){me.bg=0;renderChips();try{await recompose(me)}catch(_){$('#still').getContext('2d').drawImage(me.raw,0,0)}toast(t('bgFail'))}}}
-async function setHair(i){const me=B;if(!me||!me.still||!me.raw)return;me.hair=i;renderChips();
-  try{await recompose(me)}catch(e){if(B===me){me.hair=0;me.hmask=null;renderChips();try{await recompose(me)}catch(_){$('#still').getContext('2d').drawImage(me.raw,0,0)}toast(t('hairFail'))}}}
+  catch(e){if(B===me){me.bg=0;renderChips();x.drawImage(me.raw,0,0);toast(t('bgFail'))}}}
 
 /* ---------- the sheet ---------- */
 function showSheet(html){const s=$('#sheet'),i=$('#sheetIn');i.innerHTML=`<button class="x" type="button" data-close aria-label="${esc(t('close'))}">×</button>`+html;
@@ -700,13 +667,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function openBooth(o){
   stopCam();if(ro){ro.disconnect();ro=null}
   const[W,H]=FMTS[fmtOf(o.day)];
-  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:o.frame!=null&&FRAMES[o.frame]&&FRAMES[o.frame].duo?o.frame:LAST.fr,lockFr:o.mode==='her'&&o.frame!=null&&!!(FRAMES[o.frame]&&FRAMES[o.frame].duo),stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,hair:0,hmask:null,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
+  B={day:o.day,mode:o.mode,chain:!!o.chain,W,H,filter:LAST.f,frame:o.frame!=null&&FRAMES[o.frame]&&FRAMES[o.frame].duo?o.frame:LAST.fr,lockFr:o.mode==='her'&&o.frame!=null&&!!(FRAMES[o.frame]&&FRAMES[o.frame].duo),stickers:[],sel:null,tab:'x',fx:LAST.fx,bg:0,raw:null,mask:null,face:null,live:null,still:false,facing:'user',camOk:false,camTried:false,multi:false,busy:false};
   showSheet(`<h2 class="sh-t" id="bTitle"></h2><p class="fmt" id="bFmt"></p><div class="booth"><div class="stage" id="stage" style="--ar:${W/H}"><video id="vid" playsinline muted autoplay></video><canvas id="still" width="${W}" height="${H}" hidden></canvas><canvas id="faceCv" class="ov"></canvas><canvas id="frameCv" class="ov"></canvas><div id="stk" class="stk-layer"></div><div id="cnt" class="count" hidden></div><div id="flash" class="flash"></div><p id="camMsg" class="cam-msg"></p></div>
     <div class="tools"><div class="tabs" id="tabs"></div><div id="chips" class="chips"></div><p class="hint">${esc(t('hint'))}</p></div></div><div class="bar" id="bar"></div><input type="file" id="file" accept="image/*" hidden>`);
   boothTitle();renderTabs();renderChips();applyLook();renderStk();renderBar();bindStage();if(B.fx)ensureFace();
   $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){B.tab=b.dataset.tab;renderTabs();renderChips()}};
   $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if('bg'in d){setBg(+d.bg)}else if('hr'in d){setHair(+d.hr)}else if('x'in d){B.fx=LAST.fx=+d.x;renderChips();if(B.fx)ensureFace();else{drawFaceOverlay(null);$('#camMsg').textContent=''}}else if('f'in d){B.filter=LAST.f=+d.f;applyLook();renderChips()}else if('fr'in d){if(B.lockFr)return;B.frame=LAST.fr=+d.fr;drawOverlay();renderChips()}else if('k'in d)addSticker(d.k)};
+    if('bg'in d){setBg(+d.bg)}else if('x'in d){B.fx=LAST.fx=+d.x;renderChips();if(B.fx)ensureFace();else{drawFaceOverlay(null);$('#camMsg').textContent=''}}else if('f'in d){B.filter=LAST.f=+d.f;applyLook();renderChips()}else if('fr'in d){if(B.lockFr)return;B.frame=LAST.fr=+d.fr;drawOverlay();renderChips()}else if('k'in d)addSticker(d.k)};
   $('#bar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!B)return;const a=b.dataset.a;
     if(a==='shoot')shoot();else if(a==='pick')$('#file').click();else if(a==='cam')startCam();
     else if(a==='flip'){B.facing=B.facing==='user'?'environment':'user';startCam()}
@@ -717,11 +684,10 @@ function openBooth(o){
     for(const k in txtCache){delete txtCache[k];delete imgCache[k]}if(B){renderChips();renderStk();drawOverlay()}}).catch(()=>{})}catch(e){}
   if(!o.noCam)startCam();else renderBar()}
 function boothTitle(){const d=dayDate(B.day);$('#bTitle').textContent=B.mode==='studio'?`Jour ${B.day+1} · ${fmtFr(d)}`:`${t('day',{n:B.day+1})} · ${t('yourTurn')}`;$('#bFmt').textContent=t('fmt',{f:fmtName(B.day)})}
-function renderTabs(){$('#tabs').innerHTML=[['x','faceTab'],...(B.still?[['hr','hairTab'],['bg','bgTab']]:[]),['s','stickers'],['fr','frames'],['f','filters']].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${B.tab===k}">${esc(t(l))}</button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=[['x','faceTab'],...(B.still?[['bg','bgTab']]:[]),['s','stickers'],['fr','frames'],['f','filters']].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${B.tab===k}">${esc(t(l))}</button>`).join('')}
 function stickerKinds(){return[...SK,...(B.mode==='studio'?TX_HIS:TX_HER).map(s=>'tx:'+s)]}
 function renderChips(){const c=$('#chips'),L=UI();if(!c)return;
   if(B.tab==='f')c.innerHTML=FILTERS.map((f,i)=>`<button type="button" class="chip" data-f="${i}" aria-pressed="${B.filter===i}">${esc(f[L]||f.en)}</button>`).join('');
-  else if(B.tab==='hr')c.innerHTML=B.still?[`<button type="button" class="chip" data-hr="0" aria-pressed="${B.hair===0}">${esc(t('hairNone'))}</button>`].concat(HAIRS.map((h,i)=>`<button type="button" class="chip hrk" data-hr="${i+1}" aria-pressed="${B.hair===i+1}"><i style="background:rgb(${h.c})"></i>${esc(h[L]||h.en)}</button>`)).join(''):`<p class="hint">${esc(t('hairFirst'))}</p>`;
   else if(B.tab==='bg')c.innerHTML=B.still?[`<button type="button" class="chip" data-bg="0" aria-pressed="${B.bg===0}">${esc(t('bgNone'))}</button>`].concat(BGS.map((g,i)=>`<button type="button" class="sk bgk" data-bg="${i+1}" aria-pressed="${B.bg===i+1}" aria-label="${esc(g[L]||g.en)}"><img src="${esc(g.src)}" alt=""></button>`)).join(''):`<p class="hint">${esc(t('bgFirst'))}</p>`;
   else if(B.tab==='x')c.innerHTML=FX.map(f=>`<button type="button" class="chip" data-x="${f.id}" aria-pressed="${B.fx===f.id}">${esc(f[L]||f.en)}</button>`).join('');
   else if(B.tab==='fr'&&B.lockFr)c.innerHTML=`<button type="button" class="chip" aria-pressed="true" disabled>${esc(FRAMES[B.frame][L]||FRAMES[B.frame].en)}</button><p class="hint">${esc(t('duoLocked',{from:CFG.from}))}</p>`;
@@ -770,7 +736,7 @@ async function startCam(){if(!B)return;stopCam();B.camOk=false;B.camTried=true;c
     try{const ds=await navigator.mediaDevices.enumerateDevices();me.multi=ds.filter(d=>d.kind==='videoinput').length>1}catch(e){}
     renderBar()}catch(e){if(B===me)camFail()}}
 function camFail(){if(!B)return;B.camOk=false;const m=$('#camMsg');if(m)m.textContent=t('camNo');renderBar()}
-function setStill(v){B.still=v;B.bg=0;B.mask=null;B.hair=0;B.hmask=null;B.raw=null;if(v){const c=$('#still'),r=document.createElement('canvas');r.width=c.width;r.height=c.height;r.getContext('2d').drawImage(c,0,0);B.raw=r}if(!v&&(B.tab==='bg'||B.tab==='hr'))B.tab='x';if($('#tabs'))renderTabs();renderChips();$('#still').hidden=!v;$('#vid').hidden=v;$('#camMsg').hidden=v;renderBar();if(v){B.face=B.fx&&B.live&&B.live.length?B.live:null;B.faceT=performance.now();drawFaceOverlay(B.face);if(B.fx)ensureFace()}else{B.face=null;drawFaceOverlay(null);if(B.fx)ensureFace()}}
+function setStill(v){B.still=v;B.bg=0;B.mask=null;B.raw=null;if(v){const c=$('#still'),r=document.createElement('canvas');r.width=c.width;r.height=c.height;r.getContext('2d').drawImage(c,0,0);B.raw=r}if(!v&&B.tab==='bg')B.tab='x';if($('#tabs'))renderTabs();renderChips();$('#still').hidden=!v;$('#vid').hidden=v;$('#camMsg').hidden=v;renderBar();if(v){B.face=B.fx&&B.live&&B.live.length?B.live:null;B.faceT=performance.now();drawFaceOverlay(B.face);if(B.fx)ensureFace()}else{B.face=null;drawFaceOverlay(null);if(B.fx)ensureFace()}}
 async function shoot(){if(!B||B.busy)return;if(!B.camOk){$('#file').click();return}B.busy=true;const me=B,c=$('#cnt');
   for(const n of[3,2,1]){if(B!==me)return;c.hidden=false;c.textContent=n;await sleep(reduced?350:800)}
   if(B!==me)return;c.hidden=true;const v=$('#vid'),vw=v.videoWidth,vh=v.videoHeight;
